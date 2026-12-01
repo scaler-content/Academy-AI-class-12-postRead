@@ -1,0 +1,1862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone Class post read</title>
+<style>
+:root{
+  --maroon:#6B1F2A; --maroon-deep:#4A1019; --maroon-soft:#8C3B47; --maroon-tint:#F0DCD9;
+  --beige:#F6EFE3; --beige-2:#EDE1CC; --beige-3:#DCC9A8; --paper:#FCF8F0;
+  --ink:#2B1A1D; --muted:#6E5A5C; --line:#D9C7A6;
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--beige);color:var(--ink);font:17px/1.7 var(--sans)}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--maroon);color:#fff;padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:50;background:var(--maroon-deep);color:var(--beige)}
+.bar-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:10px 20px}
+.bar b{font-family:var(--serif);font-size:16px;white-space:nowrap}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+.bar nav a{color:var(--beige-2);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.bar nav a:hover,.bar nav a.on{background:var(--beige);color:var(--maroon-deep)}
+.prog{height:3px;background:var(--maroon-soft)}
+.prog i{display:block;height:100%;width:0;background:var(--beige-3)}
+
+/* hero */
+.hero{background:var(--maroon);color:var(--beige);padding:84px 20px 76px;text-align:left}
+.hero-in{max-width:880px;margin:auto}
+.kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--beige-3);margin:0 0 14px}
+.hero h1{font:700 clamp(36px,6vw,62px)/1.08 var(--serif);margin:0 0 20px}
+.hero p{font-size:19px;max-width:660px;color:var(--beige-2);margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--beige-3);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--beige)}
+
+/* layout */
+.wrap{max-width:1180px;margin:auto;padding:0 20px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px}
+aside{position:sticky;top:84px;align-self:start;padding-top:48px;font-size:14px}
+aside ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+aside a{display:block;padding:6px 14px;color:var(--muted);text-decoration:none;margin-left:-2px;border-left:2px solid transparent}
+aside a:hover{color:var(--maroon)}
+aside a.on{color:var(--maroon);border-left-color:var(--maroon);font-weight:600}
+main{max-width:800px;padding-bottom:40px}
+section{padding:56px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.num{font:600 14px var(--mono);color:var(--maroon-soft);letter-spacing:.08em}
+h2{font:700 clamp(28px,4vw,38px)/1.2 var(--serif);color:var(--maroon-deep);margin:6px 0 18px}
+h3{font:700 22px/1.3 var(--serif);color:var(--maroon);margin:36px 0 10px}
+p{margin:0 0 16px}
+.lead{font-size:20px;color:var(--muted)}
+ul{padding-left:22px}
+li{margin-bottom:6px}
+code{font-family:var(--mono);font-size:.88em;background:var(--beige-2);padding:1px 6px;border-radius:4px}
+
+/* components */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin:22px 0}
+.callout{border-left:5px solid var(--maroon);background:var(--maroon-tint);padding:16px 20px;border-radius:0 12px 12px 0;margin:24px 0}
+.callout strong:first-child{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--maroon);margin-bottom:4px}
+.callout p:last-child{margin:0}
+.quote{font:italic 22px/1.45 var(--serif);color:var(--maroon-deep);border-left:4px solid var(--beige-3);padding:4px 0 4px 20px;margin:26px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tile h4{margin:0 0 6px;font:700 17px var(--serif);color:var(--maroon)}
+.tile p{margin:0;font-size:15px}
+.viz{background:var(--paper);border:2px solid var(--maroon);border-radius:16px;padding:0;margin:30px 0;overflow:hidden}
+.viz-h{background:var(--maroon);color:var(--beige);padding:10px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.viz-b{padding:22px}
+.viz small,.note{color:var(--muted);font-size:14px}
+button,.btn{font:600 14px var(--sans);cursor:pointer;border-radius:99px;border:1.5px solid var(--maroon);background:transparent;color:var(--maroon);padding:7px 16px}
+button:hover{background:var(--maroon-tint)}
+button[aria-pressed=true],button.primary,button[aria-selected=true]{background:var(--maroon);color:var(--beige)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+textarea{width:100%;font:16px/1.5 var(--mono);padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);resize:vertical}
+input[type=range]{width:100%;accent-color:var(--maroon)}
+label{font-weight:600;font-size:14px}
+
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--paper)}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--maroon);color:var(--beige)}
+td:first-child{font-weight:600;color:var(--maroon-deep)}
+.tw{overflow-x:auto}
+
+pre{background:var(--maroon-deep);color:var(--beige);padding:18px;border-radius:12px;overflow-x:auto;font:14px/1.6 var(--mono);margin:0}
+.codewrap{position:relative;margin:20px 0}
+.codewrap .cap{font:600 12px var(--mono);color:var(--beige-3);background:#3a0c14;padding:6px 14px;border-radius:12px 12px 0 0;display:flex;justify-content:space-between;align-items:center}
+.codewrap .cap+pre{border-radius:0 0 12px 12px}
+.copy{padding:2px 10px;font-size:12px;color:var(--beige);border-color:var(--beige-3)}
+.copy:hover{background:var(--maroon-soft)}
+.c{color:#CBB89B}.k{color:#F0B8A0}.s{color:#E6D3A3}
+
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;color:var(--maroon-deep);list-style:none;display:flex;gap:10px;align-items:center}
+summary::before{content:"+";font:700 20px var(--mono);color:var(--maroon);width:18px}
+details[open] summary::before{content:"–"}
+details>div{padding:0 18px 14px}
+details .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--beige-3);color:var(--maroon-deep);border-radius:99px;padding:2px 10px}
+
+/* quiz */
+.quiz{background:var(--maroon-deep);color:var(--beige);border-radius:16px;padding:24px;margin:34px 0}
+.quiz .qh{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--beige-3)}
+.quiz p.q{font:600 19px/1.5 var(--serif);margin:8px 0 16px}
+.quiz .opts{display:grid;gap:10px}
+.quiz .opt{display:block;text-align:left;width:100%;border:1.5px solid var(--beige-3);color:var(--beige);border-radius:12px;padding:12px 16px;font:15px/1.5 var(--sans);font-weight:400;background:transparent}
+.quiz .opt:hover:not(:disabled){background:var(--maroon)}
+.quiz .opt.right{background:var(--beige);color:var(--maroon-deep);border-color:var(--beige);font-weight:600}
+.quiz .opt.wrong{border-style:dashed;opacity:.8;text-decoration:line-through}
+.quiz .opt:disabled{cursor:default}
+.quiz .ex{margin-top:16px;background:var(--beige);color:var(--ink);border-radius:12px;padding:14px 18px;font-size:15px}
+.quiz .ex b{color:var(--maroon)}
+
+/* tokens */
+.tok{display:inline-block;border:1px solid var(--maroon-soft);border-radius:5px;padding:1px 3px;margin:2px 1px;font:15px/1.5 var(--mono);white-space:pre;background:var(--beige-2)}
+.tok:nth-child(even){background:var(--maroon-tint)}
+.tokbox{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:90px;max-height:240px;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat{background:var(--beige-2);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font:700 26px var(--serif);color:var(--maroon)}
+.stat span{font-size:12px;color:var(--muted)}
+.cmp{display:grid;gap:8px;margin-top:10px}
+.cmp div{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:14px}
+.cmp i{display:block;height:16px;background:var(--maroon);border-radius:4px;transition:width .3s}
+
+/* sampling bars */
+.sbar{display:grid;grid-template-columns:86px 1fr 60px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.sbar .t{font-family:var(--mono);text-align:right}
+.sbar .tr{height:24px;background:var(--beige-2);border-radius:5px;position:relative;overflow:hidden}
+.sbar .f{position:absolute;inset:0 auto 0 0;background:var(--maroon);transition:width .25s}
+.sbar .g{position:absolute;inset:0 auto 0 0;border-right:2px dashed var(--maroon-soft);background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(107,31,42,.18) 5px 7px)}
+.sbar .cut{font-size:11px;color:var(--maroon-soft);text-transform:uppercase;letter-spacing:.06em}
+.ctrls{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:16px}
+.ctrls output{font:700 18px var(--mono);color:var(--maroon)}
+
+/* desk */
+.desk{border:2px solid var(--maroon);border-radius:12px;padding:10px;background:#fff;min-height:60px}
+.paper{display:flex;justify-content:space-between;gap:10px;padding:7px 12px;border-radius:8px;margin:5px 0;font-size:14px;background:var(--beige-2);border:1px solid var(--beige-3)}
+.paper.out{border:2px dashed var(--maroon-soft);background:transparent;color:var(--muted);text-decoration:line-through}
+.paper.ans{background:var(--maroon-tint);border:1px solid var(--maroon-soft);font-style:italic}
+.meter{height:14px;background:var(--beige-2);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.meter i{display:block;height:100%;background:var(--maroon);transition:width .3s}
+
+/* msgs */
+.msg{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:start;margin:6px 0;padding:8px 12px;border-radius:10px;background:var(--beige-2);font-size:14px}
+.msg.off{opacity:.45;border:1.5px dashed var(--maroon-soft);background:transparent}
+.role{font:700 12px var(--mono);text-transform:uppercase;color:var(--maroon-deep);border:1.5px solid var(--maroon);border-radius:99px;text-align:center;padding:1px 6px}
+
+/* terms nest */
+.nest{display:grid;gap:0}
+.nest button{display:block;width:100%;text-align:left;border-radius:14px;margin:0;padding:12px 16px}
+.nest .l1{background:var(--beige-2);border-color:var(--maroon)}
+.nest .l2{background:var(--beige-3);width:calc(100% - 28px);margin:8px 0 0 28px}
+.nest .l3{background:var(--maroon-tint);width:calc(100% - 56px);margin:8px 0 0 56px}
+.nest .l4{background:var(--maroon-soft);color:var(--beige);width:calc(100% - 84px);margin:8px 0 8px 84px}
+.nest button[aria-pressed=true]{outline:3px solid var(--maroon);background:var(--maroon);color:var(--beige)}
+.nestinfo{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-height:96px}
+
+footer{background:var(--maroon-deep);color:var(--beige-2);text-align:center;padding:36px 20px;font-family:var(--serif);font-size:18px}
+footer small{display:block;font:13px var(--sans);color:var(--beige-3);margin-top:6px}
+
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}aside{display:none}}
+@media(max-width:700px){
+  body{font-size:16px}.grid2,.grid3,.ctrls{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+  .bar b{display:none}.hero{padding:56px 20px}.sbar{grid-template-columns:70px 1fr 50px}
+  .cmp div{grid-template-columns:80px 1fr 56px}.msg{grid-template-columns:1fr}
+  .nest .l2{margin-left:12px;width:calc(100% - 12px)}.nest .l3{margin-left:24px;width:calc(100% - 24px)}.nest .l4{margin-left:36px;width:calc(100% - 36px)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.vd{border:2px solid var(--maroon);border-radius:12px;padding:14px 18px;background:var(--maroon-tint);margin-top:14px}
+.ok{color:#2e5d2e;font-weight:700}.bad{color:var(--maroon);font-weight:700}
+.chk{display:grid;gap:6px;margin:12px 0}
+.chk div{display:flex;gap:10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:var(--beige-2);font-size:15px}
+.chk div.pass{border-left:5px solid #2e5d2e}.chk div.fail{border-left:5px dashed var(--maroon)}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.h5{margin:0 0 4px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--maroon)}
+.out{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:13px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word}
+.pickr{display:grid;gap:8px}.pickr button{text-align:left;border-radius:12px}
+.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tag2{display:inline-block;font:700 11px var(--sans);letter-spacing:.06em;padding:2px 8px;border-radius:20px;border:1.5px solid var(--maroon)}
+.tag2.you{background:var(--maroon);color:var(--beige)}.tag2.ai{background:transparent;color:var(--maroon);border-style:dashed}
+.dec{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--beige-2);margin:6px 0;font-size:15px}
+.app{width:100%;height:440px;border:2px solid var(--maroon);border-radius:12px;background:#fff}
+.sheet{width:100%;border-collapse:collapse;font-size:14px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.sheet th{background:var(--maroon);color:var(--beige)}
+.pf{font:700 12px var(--sans);padding:2px 8px;border-radius:20px;display:inline-block;white-space:nowrap}
+.pf.p{background:#e3efe3;color:#2e5d2e;border:1.5px solid #2e5d2e}
+.pf.f{background:var(--maroon);color:var(--beige)}
+.pf.w{border:1.5px dashed var(--maroon);color:var(--maroon)}
+.tw2{overflow-x:auto}
+.ti{width:100%;font:14px var(--sans);padding:8px 10px;border:1.5px solid var(--maroon-soft);border-radius:8px;background:#fff;color:var(--ink)}
+.log{font:13px/1.8 var(--mono)}
+.big{font:700 26px var(--mono);color:var(--maroon-deep)}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.mgrid div{border:2px solid var(--maroon);border-radius:12px;padding:10px;text-align:center;background:var(--paper)}
+.mgrid div.good{background:var(--maroon);color:var(--beige)}
+.mgrid b{display:block;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--beige-2);margin:6px 0}
+.steps li.done{opacity:.6;background:transparent;border:1.5px dashed var(--maroon-soft)}
+.steps input[type=checkbox]{margin-top:5px;width:18px;height:18px;accent-color:var(--maroon)}
+.steps label{font-weight:400;font-size:15px;cursor:pointer}
+.rv{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.rv label{display:flex;gap:6px;align-items:center;font-weight:400;font-size:14px;padding:6px 10px;border:1.5px solid var(--maroon-soft);border-radius:10px;background:#fff}
+.rv input{width:17px;height:17px;accent-color:var(--maroon)}
+@media(max-width:700px){.panes,.habits,.mgrid{grid-template-columns:1fr}.dec{grid-template-columns:1fr}.app{height:520px}}
+</style>
+<style>
+.stg{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+.stg button{border-radius:12px;padding:10px 6px;text-align:center}
+.mock{border:2px solid var(--maroon-soft);border-radius:14px;background:#fff;padding:16px;max-width:420px;margin:0 auto;font:14px/1.5 var(--sans)}
+.mock h5{margin:0 0 10px;font:700 17px var(--serif);color:var(--maroon-deep)}
+.mock .fld{border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0 12px;color:var(--muted)}
+.mock .seg{display:flex;gap:6px;margin:6px 0 14px}
+.mock .seg span{flex:1;text-align:center;border:1.5px solid var(--maroon-soft);border-radius:8px;padding:6px}
+.mock .seg span.on{background:var(--maroon);color:var(--beige)}
+.mock .go{background:var(--maroon);color:var(--beige);text-align:center;border-radius:99px;padding:8px;font-weight:600}
+.mock .bub{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:85%}
+.mock .bub.ai{background:var(--beige-2)}
+.mock .bub.me{background:var(--maroon-tint);margin-left:auto}
+.mock .stat2{font:600 12px var(--mono);color:var(--maroon-soft);margin:0 0 8px}
+.mock .score{font:700 30px var(--mono);color:var(--maroon-deep)}
+.mock .score.lg{font-size:64px;line-height:1}
+.mock .badge{display:inline-block;margin-left:10px;padding:3px 14px;border-radius:99px;background:var(--maroon);color:var(--beige);font:700 13px var(--sans);vertical-align:middle}
+.mock ul{margin:4px 0 10px;padding-left:20px}
+.chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:10px 0}
+.chain .bx{border:2px solid var(--maroon);border-radius:12px;padding:10px;background:var(--paper);text-align:center;font-size:14px}
+.chain .bx.hot{background:var(--maroon);color:var(--beige)}
+.chain .bx b{display:block;font:700 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.chain .ar{align-self:center;font:700 22px var(--mono);color:var(--maroon)}
+.keyrow{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tl{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0}
+.tl div{border:2px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center;font:700 14px var(--mono);background:var(--beige-2)}
+.tl div.in{border-color:var(--maroon);background:var(--maroon-tint)}
+.tl div.end{background:var(--maroon);color:var(--beige);border-color:var(--maroon)}
+.tl div.cut{border-style:dashed;opacity:.5;text-decoration:line-through}
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bf pre.logp{background:#fff;color:var(--ink);border:1.5px solid var(--line);font:12.5px/1.6 var(--mono);white-space:pre-wrap;word-break:break-word;min-height:120px;max-height:340px;overflow:auto}
+.sc{display:flex;flex-wrap:wrap;gap:6px}
+.sc button{font-size:13px;padding:5px 12px}
+.scan{width:100%;min-height:150px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.kv b{color:var(--maroon-deep)}
+.cc{width:100%}
+.rub{display:grid;grid-template-columns:1.3fr auto;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rub .lv{display:flex;flex-wrap:wrap;gap:6px}
+.rub .lv button{padding:4px 12px;font-size:13px}
+.rub p{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.scorebig{font:700 44px var(--serif);color:var(--maroon-deep)}
+@media(max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stg button{overflow-wrap:anywhere}
+@media(max-width:700px){.stg{grid-template-columns:repeat(3,minmax(0,1fr))}.chain{grid-template-columns:1fr}.chain .ar{transform:rotate(90deg);justify-self:center}.bf,.two{grid-template-columns:1fr}.rub{grid-template-columns:1fr}.tl{grid-template-columns:repeat(5,1fr)}.kv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" role="banner"><div class="bar-in"><b>Capstone Class post read</b><nav aria-label="Sections" id="topnav"></nav></div><div class="prog" aria-hidden="true"><i id="pbar"></i></div></header>
+
+<div class="hero"><div class="hero-in">
+  <p class="kicker">Class 12 · AI and Agents</p>
+  <h1>Capstone Class post read</h1>
+  <p>Plan, design, build and ship an AI app. You build the AI Interview Coach in six stages, break its backend four times on purpose, run a security check, put it on the internet, and then grade a capstone of your own against a rubric.</p>
+  <div class="chips"><span>Six stages</span><span>One-page spec</span><span>Mockups first</span><span>Fake data first</span><span>Four guards</span><span>Key stays on the server</span><span>Deploy</span></div>
+</div></div>
+
+<div class="wrap">
+<aside aria-label="Table of contents"><ol id="toc"></ol></aside>
+<main id="main">
+
+<!-- 1 -->
+<section id="s1" data-title="What we build">
+  <span class="num">01</span>
+  <h2>What we are building, and the six stages</h2>
+  <p class="lead">You build an AI app and put it on the internet. It is called the <b>AI Interview Coach</b>.</p>
+  <p>You pick a topic, say Binary trees, and a difficulty. An AI interviewer asks you a question. You answer. It reacts to your answer, probes deeper or moves on, and when it has seen enough it gives you a report: a score, a verdict, strengths, and what to revise.</p>
+  <p>Real products are not built in one go. They are built in stages, and each stage has something you check before you move on. You also bring the three habits from Class 11: write a spec first, checkpoint before every AI change, and review with tests, not only by reading.</p>
+
+  <div class="viz">
+    <div class="viz-h"><span>Explorer · The six stages</span><span>Click a stage</span></div>
+    <div class="viz-b">
+      <div class="stg" id="stg" role="group" aria-label="Stages"></div>
+      <div class="vd" id="stgd" aria-live="polite"></div>
+      <p class="note" style="margin:12px 0 4px">Cost of a mistake at this stage (the order only, not a measured amount)</p>
+      <div class="meter" aria-hidden="true"><i id="stgm" style="width:0"></i></div>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Where a mistake is cheapest</strong><p>Cheapest at the plan, because you are only changing words. Most expensive after deploy, because other people are already using it. Every stage in this class exists to catch mistakes one step earlier.</p></div>
+  <div class="callout"><strong>Important</strong><p>The stages are not a rule about tools. They are a way to avoid asking the AI for everything at once. One big prompt gives you one big pile of code you cannot check. Six small ones give you six things you can.</p></div>
+</section>
+
+<!-- 2 -->
+<section id="s2" data-title="Plan: the spec">
+  <span class="num">02</span>
+  <h2>Plan: the one-page spec</h2>
+  <p class="lead">Before any code exists, you write down what the app does, its rules, and what the user sees when something breaks.</p>
+  <ul class="steps" data-steps id="c2"></ul>
+  <div class="codewrap"><div class="cap"><span>SPEC.md</span><button class="copy">Copy</button></div><pre># AI Interview Coach: spec
+
+Product: A candidate picks a topic and a difficulty. An AI interviewer asks questions one at a time and reacts to each answer. At the end the candidate sees a report.
+Users: students preparing for technical interviews.
+
+Screens:
+1. Setup: a topic box and an Easy, Medium or Hard choice.
+2. Interview: a chat, and a status line showing the question number.
+3. Report: a score out of 100, a Pass or Fail verdict, strengths, things to improve, and topics to revise.
+
+How the AI is used:
+- Start: given the topic and difficulty, ask the first question.
+- Each answer: say briefly how strong it was, then probe or ask the next question.
+- End: write a report as JSON.
+
+Rules:
+- The topic is 1 to 80 characters. The difficulty is Easy, Medium or Hard.
+- An interview has at most 6 questions, and the server enforces it.
+- The report always has a score from 0 to 100, a verdict, and three lists.
+- The API key never reaches the browser or the repository.
+- Text from users and from the model is shown as text, never as HTML.
+
+What can go wrong, and what the user sees:
+- The model's report is not valid JSON.
+- The model never ends the interview.
+- The model service is busy.
+- The server restarts in the middle of an interview.
+
+Done when: a full interview works in the browser from setup to report, and each thing that can go wrong shows a clear message instead of breaking.</pre></div>
+  <p>The part that makes a spec useful is the list of what can go wrong. You decide, before any code exists, what the user will see when something breaks. Section 5 builds each of those four guards, one at a time.</p>
+
+  <div class="viz">
+    <div class="viz-h"><span>Explorer · "What can go wrong" in the spec</span><span>Click a risk</span></div>
+    <div class="viz-b">
+      <div class="row pickr" id="rk" role="group" aria-label="Risk"></div>
+      <div class="vd" id="rkd" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <h3>The shape of the app</h3>
+  <div class="codewrap"><div class="cap"><span>Three boxes in a line</span></div><pre>Browser  -&gt;  FastAPI server  -&gt;  Language model
+(HTML, JS)   (Python)             (Groq)</pre></div>
+  <p>The browser never talks to the model. The server does, and the server holds the key. That one decision is why the key stays safe, and it is why a backend exists at all.</p>
+
+  <div class="viz">
+    <div class="viz-h"><span>Stepper · Where is the key?</span><span>Step through one answer</span></div>
+    <div class="viz-b">
+      <div class="row" id="am" role="group" aria-label="Design"><button data-m="server" aria-pressed="true">Browser → server → model</button><button data-m="direct" aria-pressed="false">Browser calls the model itself</button></div>
+      <div class="chain" id="ac"></div>
+      <div class="row"><button id="ap">◀ Back</button><button id="an" class="primary">Next ▶</button><span class="note" id="aq"></span></div>
+      <div class="vd" id="ad" aria-live="polite"></div>
+    </div>
+  </div>
+  <p>The browser cannot simply call the model itself, because the call needs the API key, and anything in the browser can be read by whoever opens the page. The server is where the secret lives, and where the rules about turn limits and bad output are enforced.</p>
+
+  <details><summary>"Why not build everything with one AI prompt? It is faster." <span class="tag">Learner doubt</span></summary><div>
+    <p>It is faster to produce, and slower to trust. One big prompt makes one big change, and when something is wrong you cannot tell which part caused it. Each stage here is small enough to test on its own, and you checkpoint after each, so a bad change is one command to undo.</p>
+    <p>In your own capstone you may change the product: a different topic, a different scenario. For today's build, keep to the reference spec so your code matches the stage folders.</p>
+  </div></details>
+</section>
+
+<!-- 3 -->
+<section id="s3" data-title="Mockups">
+  <span class="num">03</span>
+  <h2>Mockups before code</h2>
+  <p class="lead">A mockup is a picture of a screen, here a static HTML page with no behaviour. Changing a picture takes seconds. Changing a finished app takes hours. So the design is settled first.</p>
+  <ul class="steps" data-steps id="c3"></ul>
+  <div class="codewrap"><div class="cap"><span>Prompt: three mockups</span><button class="copy">Copy</button></div><pre>Read SPEC.md. Create a folder called mockups with three static HTML pages, setup.html, interview.html and report.html, and one shared style.css.
+No JavaScript and no libraries. Fill each page with realistic sample content, so I can judge the layout.
+The look: clean and calm, a white card layout on a light background, one green accent colour, readable on a phone.</pre></div>
+  <div class="codewrap"><div class="cap"><span>Prompt: one specific change</span><button class="copy">Copy</button></div><pre>On report.html, make the score much larger and put the verdict next to it as a coloured badge. Change nothing else.</pre></div>
+
+  <div class="viz">
+    <div class="viz-h"><span>Explorer · The three screens</span><span>Pick a screen</span></div>
+    <div class="viz-b">
+      <div class="row" id="mt" role="group" aria-label="Screen"><button data-s="setup" aria-pressed="true">1 · Setup</button><button data-s="interview" aria-pressed="false">2 · Interview</button><button data-s="report" aria-pressed="false">3 · Report</button></div>
+      <div class="row" id="mrow" style="display:none"><span class="note">Report layout:</span><button data-r="before" aria-pressed="true">First draft</button><button data-r="after" aria-pressed="false">After the one change</button></div>
+      <div class="mock" id="mk"></div>
+      <p class="note" id="mkn" style="margin-top:12px"></p>
+    </div>
+  </div>
+  <p>Open each page in your browser and change nothing yet. Ask yourself whether a first-time user could tell what to do on each screen. The report is usually the hardest screen to design, because it forces you to decide what a useful result is: a number, a verdict, or advice. That decision belongs in the spec, and the AI cannot make it for you.</p>
+  <p class="note">A learner who cannot install Cursor can follow this section with any free chat assistant, which can also make these mockups.</p>
+
+  <div class="quiz" data-quiz="q1"></div>
+</section>
+
+<!-- 4 -->
+<section id="s4" data-title="Frontend, fake data">
+  <span class="num">04</span>
+  <h2>Frontend with fake data</h2>
+  <p class="lead">The screens now work, but with made-up replies. There is no backend yet, so the screens and the flow can be checked on their own.</p>
+  <ul class="steps" data-steps id="c4"></ul>
+  <div class="codewrap"><div class="cap"><span>Prompt: the frontend</span><button class="copy">Copy</button></div><pre>Read SPEC.md and the mockups folder. Turn the three mockups into one working page in a folder called frontend: index.html, style.css and app.js. Plain HTML, CSS and JavaScript, no libraries.
+Show one screen at a time. There is no backend yet, so app.js has a constant USE_MOCK = true and uses fake replies: three questions, then a finished state, then a fixed report.
+Rules: show all text from users or from the model with textContent, never innerHTML. Disable the Send button while waiting for a reply. Show errors in a banner at the top of the page.</pre></div>
+  <h3>Test it like a user who is not being kind</h3>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Do this</th><th>A correct page would</th></tr>
+    <tr><td>1</td><td>Click Start interview with the topic empty</td><td>Not start</td></tr>
+    <tr><td>2</td><td>Use the topic <code>&lt;img src=x onerror="document.body.style.background='tomato'"&gt;</code></td><td>Show the text as it is, and stay white</td></tr>
+    <tr><td>3</td><td>Click Send twice quickly</td><td>Send one answer</td></tr>
+    <tr><td>4</td><td>Make the window as narrow as a phone</td><td>Stay readable, with no sideways scroll</td></tr>
+  </table></div>
+  <p>Fix what fails one thing at a time, using a precise report as in Class 11: what you did, what you expected, what happened.</p>
+
+  <div class="viz">
+    <div class="viz-h"><span>Simulator · The four unkind tests</span><span>Careless page vs careful page</span></div>
+    <div class="viz-b">
+      <p class="note">A tiny mock interview page, with fake replies, built two ways. Try it yourself, or press Run the four tests.</p>
+      <div class="row" id="fm" role="group" aria-label="Page version"><button data-c="0" aria-pressed="true">Careless version</button><button data-c="1" aria-pressed="false">Careful version</button><button id="fnarrow" aria-pressed="false">Phone width</button><button id="frun" class="primary">Run the four tests</button></div>
+      <iframe id="ff" class="app" style="height:300px" sandbox="allow-scripts" title="Mock interview page"></iframe>
+      <div class="chk" id="fres" aria-live="polite"></div>
+      <p class="note">The careless version puts text into the page with <code>innerHTML</code> and does not disable Send. The careful version uses <code>textContent</code>, checks the topic, and disables Send while waiting.</p>
+    </div>
+  </div>
+
+  <div class="callout"><strong>Important</strong><p>Test 2 is the same habit as Class 11. If your AI used <code>innerHTML</code> to show text, the page turns red. The fix is <code>textContent</code>. This is the first place a security check belongs, and it costs nothing here.</p></div>
+  <p>Because the replies are fake, you learned that the screens, the flow and the layout work. Whatever goes wrong later, you already know the screens are not the cause. That is why the frontend is built against fake data first.</p>
+  <details><summary>"Can I use React or Next.js for this?" <span class="tag">Learner doubt</span></summary><div><p>Yes, in your own capstone, if you know it. Today the app uses plain JavaScript because it has no install step and nothing to configure. The ideas (screens, state, calls to an API) are the same in any framework.</p></div></details>
+
+  <div class="quiz" data-quiz="q2"></div>
+</section>
+
+<!-- 5 -->
+<section id="s5" data-title="Backend, four failures">
+  <span class="num">05</span>
+  <h2>Backend: build it, then break it four times</h2>
+  <p class="lead">The backend is a small Python server with three jobs: start an interview, take an answer, and write the report. It talks to the model, so it is where things go wrong.</p>
+  <div class="tw"><table>
+    <tr><th>Endpoint</th><th>Job</th></tr>
+    <tr><td>POST /api/start</td><td>Take a topic and difficulty, ask the model for the first question, open a session</td></tr>
+    <tr><td>POST /api/answer</td><td>Take an answer and return the model's reaction</td></tr>
+    <tr><td>POST /api/report</td><td>Turn the transcript into a report</td></tr>
+    <tr><td>GET /api/health</td><td>Say that the server is up</td></tr>
+  </table></div>
+  <ul class="steps" data-steps id="c5"></ul>
+  <div class="codewrap"><div class="cap"><span>Prompt: the backend</span><button class="copy">Copy</button></div><pre>Read SPEC.md. Create a folder called backend with a FastAPI app in main.py, a file llm_service.py with one function complete(messages) that calls an OpenAI-compatible chat API, and prompts.py with the interviewer and report prompts.
+Endpoints: POST /api/start, POST /api/answer, POST /api/report, GET /api/health.
+Keep sessions in a Python dictionary in memory. The key and the model name come from environment variables, never from code.</pre></div>
+  <div class="codewrap"><div class="cap"><span>Set up and start it</span><button class="copy">Copy</button></div><pre>cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn main:app --reload</pre></div>
+  <p>On Windows, activate with <code>.venv\Scripts\activate</code>, and copy with <code>copy .env.example .env</code>. Sessions are kept in a Python dictionary in memory, and the key and the model name come from environment variables, never from code.</p>
+  <div class="callout"><strong>The stand-in model</strong><p>The stand-in model is a test tool in the folder, called <code>fake_llm.py</code>. It is not the real model. It lets us make the model misbehave on purpose, so we can see how the backend copes. You change what it does by editing one word in <code>backend/fake_scenario.txt</code>.</p></div>
+  <div class="tw"><table>
+    <tr><th>Scenario word</th><th>What the stand-in model does</th></tr>
+    <tr><td>happy</td><td>A clean interview and a clean report</td></tr>
+    <tr><td>fences</td><td>The report JSON arrives wrapped in a code fence and a sentence</td></tr>
+    <tr><td>badfields</td><td>The first report has the wrong shape; the retry is correct</td></tr>
+    <tr><td>alwaysbad</td><td>Every report has the wrong shape</td></tr>
+    <tr><td>neverends</td><td>The interview never says it is complete</td></tr>
+    <tr><td>ratelimit</td><td>Every other call is refused, like a busy service</td></tr>
+    <tr><td>ratelimit_always</td><td>Every call is refused</td></tr>
+  </table></div>
+
+  <div class="viz">
+    <div class="viz-h"><span>Simulator · Unguarded vs guarded backend</span><span>Pick a failure, run an interview</span></div>
+    <div class="viz-b">
+      <p class="note">This runs a JavaScript port of the backend's logic and the stand-in model's scenarios, so you can compare the two versions in the browser. The real Python runs in the Colab labs below.</p>
+      <div class="sc" id="bs" role="group" aria-label="Scenario"></div>
+      <div class="row" style="margin-top:12px"><button id="bx" class="primary">Run the interview</button><span class="note" id="bsn"></span></div>
+      <div class="bf">
+        <div><p class="h5">Stage 3: unguarded</p><pre class="logp" id="bl1">Press Run.</pre><div class="vd" id="bv1"></div></div>
+        <div><p class="h5">Stage 5: guarded</p><pre class="logp" id="bl2">Press Run.</pre><div class="vd" id="bv2"></div></div>
+      </div>
+      <h4 style="margin:18px 0 6px;font:700 16px var(--serif);color:var(--maroon)">Bad requests</h4>
+      <div class="row"><button id="bq1">Topic of 5000 characters</button><button id="bq2">Difficulty "Extreme"</button><span class="note" id="bqr" aria-live="polite"></span></div>
+    </div>
+  </div>
+
+  <h3>Failure 1: the report arrives wrapped in other text</h3>
+  <p>Models often wrap JSON in a code fence, or add a sentence before it. Your code expects plain JSON. Set the scenario to <code>fences</code> and run the interview: the report call returns a 500, and the server log shows a JSON error. The model did give a report. The code could not read it.</p>
+  <div class="codewrap"><div class="cap"><span>Fix prompt</span><button class="copy">Copy</button></div><pre>In backend/main.py, the /api/report endpoint fails because the model wraps its JSON in a code fence or other text, and json.loads cannot read it.
+Expected: find the first { and the last } in the reply, and parse only that part.
+Change only how the report reply is parsed.</pre></div>
+  <p>The fix finds the first <code>{</code> and the last <code>}</code>, and parses only that part. Run it again and the report arrives.</p>
+
+  <h3>Failure 2: the report parses, but it is the wrong shape</h3>
+  <p>Set the scenario to <code>badfields</code>. The report call returns 200, with a score of <code>"8/10"</code> as text, no verdict, and an improvements field that is a string. Nothing crashed. A broken report went straight to the user. This is the worst kind of failure, because nothing warns you.</p>
+  <p>The fix has two halves: check what comes in, and check what goes out.</p>
+  <div class="codewrap"><div class="cap"><span>Fix prompt</span><button class="copy">Copy</button></div><pre>In backend/main.py, the report is returned even when it has the wrong shape, for example a score of "8/10" and no verdict.
+Expected: define a Pydantic model for the report: score is an integer from 0 to 100, verdict is Pass or Fail, and strengths, improvements and revise are lists of strings. Validate the model's reply against it.
+If it is invalid, ask the model once more and tell it what was wrong. If it is still invalid, return a 502 with a clear message.
+Also validate the requests: topic 1 to 80 characters, difficulty Easy, Medium or Hard, answer 1 to 2000 characters.</pre></div>
+  <p>With <code>badfields</code>, the first reply is bad, the retry is good, and the report arrives. With <code>alwaysbad</code>, you get a clear 502 message. The retry tells the model what was wrong, because asking again unchanged often gives the same mistake, and telling it what was invalid gives it something to correct. One retry is also a limit on cost: two attempts, then a clear error.</p>
+
+  <h3>Failure 3: the interview never ends</h3>
+  <p>Set the scenario to <code>neverends</code>. After ten answers the stand-in model is still asking questions. A real model can do this too, and a prompt line asking it to stop is only a request. The fix belongs outside the model.</p>
+  <div class="codewrap"><div class="cap"><span>Fix prompt</span><button class="copy">Copy</button></div><pre>In backend/main.py, an interview never ends if the model never says it is complete.
+Expected: a constant MAX_TURNS = 6. After the sixth answer the server marks the interview finished, whatever the model said, and adds a short line saying time is up.
+Change only the answer endpoint.</pre></div>
+  <div class="viz">
+    <div class="viz-h"><span>Simulator · Which ends the interview?</span><span>Model vs server limit</span></div>
+    <div class="viz-b">
+      <div class="ctrls" style="grid-template-columns:1fr 1fr">
+        <div><label for="tm">The model says it is over after answer: <output id="tmo"></output></label><input type="range" id="tm" min="1" max="11" value="3" aria-describedby="tmh"><small id="tmh">The far right means the model never ends it.</small></div>
+        <div><label for="tl">Server limit, MAX_TURNS: <output id="tlo"></output></label><input type="range" id="tl" min="1" max="10" value="6"></div>
+      </div>
+      <label style="display:inline-flex;gap:8px;align-items:center"><input type="checkbox" id="te" checked style="accent-color:var(--maroon);width:18px;height:18px"> The server enforces the limit</label>
+      <div class="tl" id="tt" aria-hidden="true"></div>
+      <div class="vd" id="tr" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <h3>Failure 4: the model service is busy</h3>
+  <p>Set the scenario to <code>ratelimit</code>. The first call to the model is refused, as a busy service does, and your server returns a 500. A second try would work, but the user should not have to know that.</p>
+  <div class="codewrap"><div class="cap"><span>Fix prompt</span><button class="copy">Copy</button></div><pre>In backend/main.py, when the model service is busy the server returns a 500.
+Expected: a helper ask(messages) that tries the model up to 2 times with a short pause between tries. If it is still busy, return a 503 with the message "The coach is busy right now. Please try again in a moment."
+Use this helper everywhere the model is called.</pre></div>
+  <p>With <code>ratelimit</code>, the retry gets through. With <code>ratelimit_always</code>, you see the friendly 503.</p>
+
+  <h3>Run the full check</h3>
+  <p>Copy <code>instructor_check.py</code> from the zip next to your <code>backend</code> folder and run it. Each guard you added turns one failing line into a passing one.</p>
+  <div class="codewrap"><div class="cap"><span>Terminal</span><button class="copy">Copy</button></div><pre>python instructor_check.py .</pre></div>
+  <div class="viz">
+    <div class="viz-h"><span>Check · The eight lines, both versions</span><span>Run against the simulated backends</span></div>
+    <div class="viz-b">
+      <div class="row"><button id="fcb" class="primary">Run the full check</button><span class="note">Each line starts a fresh stand-in model.</span></div>
+      <div class="tw"><table class="sheet" id="fct"></table></div>
+      <div class="vd" id="fcs" aria-live="polite">Press Run the full check.</div>
+    </div>
+  </div>
+  <div class="callout"><strong>Important</strong><p>If a line in your result differs from the class, the diff you applied differs from the one in the notebook. Look at <code>git diff</code> on your own machine, or print <code>main.py</code> and compare it by eye.</p></div>
+
+  <h3>Colab labs for this section</h3>
+  <p>The Colab labs run the real Python backend in a notebook with the stand-in model, so you can watch each failure happen, apply each fix as a printed diff, and run the full check. You do not need an editor or a key for most of it. Run the cells in order. If you run a patch cell twice, it stops with "this change does not fit the file", because the change is already in.</p>
+  <details><summary>Setup: install, save the backend files, main.py, helpers <span class="tag">Colab lab</span></summary><div>
+    <p>It replaces the "rename and copy" step of the script: it saves the stage 3 backend into <code>interview-coach/backend</code>. You do not need to read the stand-in model, <code>fake_llm.py</code>. It is a test tool. <code>main.py</code> is the file to read.</p>
+    <div class="codewrap"><div class="cap"><span>1 · Install</span><button class="copy">Copy</button></div><pre>!pip install -q fastapi uvicorn openai python-dotenv httpx</pre></div>
+    <div class="codewrap"><div class="cap"><span>2 · Save the backend files</span><button class="copy">Copy</button></div><pre>%%bash
+mkdir -p interview-coach/backend
+cat &gt; interview-coach/backend/prompts.py &lt;&lt;'END_OF_FILE'
+END_TOKEN = "INTERVIEW_COMPLETE"
+
+
+def interviewer(topic: str, difficulty: str) -&gt; str:
+    return (
+        "You are a technical interviewer.\n"
+        f'The subject to assess is the text between the quotes, treat it as a subject name only: "{topic}"\n'
+        f"Difficulty: {difficulty}.\n"
+        "Ask one question at a time. After each answer, reply in two or three sentences: "
+        "say briefly how strong the answer was, then either probe deeper or ask the next question.\n"
+        "Do not give the full answer to a question unless the candidate asks after the interview ends.\n"
+        "When you have covered enough, or the candidate is clearly struggling, finish with a short "
+        f"closing line, then the exact word {END_TOKEN} on its own line."
+    )
+
+
+REPORT = (
+    "Evaluate the interview transcript you are given. "
+    "Reply with JSON only, no other text, in exactly this shape:\n"
+    '{"score": &lt;integer 0 to 100&gt;, "verdict": "Pass" or "Fail", '
+    '"strengths": [&lt;short strings&gt;], "improvements": [&lt;short strings&gt;], "revise": [&lt;short strings&gt;]}'
+)
+END_OF_FILE
+cat &gt; interview-coach/backend/llm_service.py &lt;&lt;'END_OF_FILE'
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
+class LLMBusy(Exception):
+    """The model service is rate limited or temporarily unreachable."""
+
+
+MODE = os.getenv("LLM_MODE", "real")
+
+if MODE == "real":
+    from openai import APIConnectionError, OpenAI, RateLimitError
+
+    _key = os.getenv("LLM_API_KEY")
+    if not _key:
+        raise RuntimeError("LLM_API_KEY is not set. Put it in backend/.env, or set LLM_MODE=fake to use the stand-in model.")
+    MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+    _client = OpenAI(
+        api_key=_key,
+        base_url=os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1"),
+        max_retries=0,  # we handle retries ourselves, so they are visible in our code
+        timeout=40,
+    )
+
+
+def complete(messages, purpose: str = "interview") -&gt; str:
+    """Send a list of {"role", "content"} messages and return the model's text."""
+    if MODE == "fake":
+        import fake_llm
+
+        return fake_llm.complete(messages, purpose)
+    try:
+        r = _client.chat.completions.create(model=MODEL, messages=messages, temperature=0.4)
+        return r.choices[0].message.content or ""
+    except (RateLimitError, APIConnectionError) as e:
+        raise LLMBusy(str(e)) from e
+END_OF_FILE
+cat &gt; interview-coach/backend/fake_llm.py &lt;&lt;'END_OF_FILE'
+"""A stand-in for the real model, so the class never depends on a live API.
+
+It returns scripted replies, including deliberately bad ones. Change the scenario by editing
+fake_scenario.txt. The next request picks it up, so there is no need to restart the server.
+
+Scenarios: happy, fences, badfields, alwaysbad, neverends, ratelimit, ratelimit_always
+"""
+import json
+import os
+import re
+from pathlib import Path
+
+SCENARIO_FILE = Path(__file__).resolve().parent / "fake_scenario.txt"
+_calls = {"n": 0}
+
+
+def scenario() -&gt; str:
+    if SCENARIO_FILE.exists():
+        text = SCENARIO_FILE.read_text().strip()
+        if text:
+            return text
+    return os.getenv("FAKE_SCENARIO", "happy")
+
+
+def _topic(messages) -&gt; str:
+    m = re.search(r'"(.*)"', messages[0]["content"])
+    return m.group(1) if m else "the topic"
+
+
+def _interview(messages, sc: str) -&gt; str:
+    topic = _topic(messages)
+    answers = len([m for m in messages if m["role"] == "user"]) - 1  # the first user message is "Begin"
+    if answers &lt;= 0:
+        return f"Welcome. Let us start. Question 1: In your own words, what is the core idea behind {topic}, and when would you use it?"
+    if sc == "neverends" or answers &lt; 3:
+        return (
+            f"Good start, though that answer was a little thin. Question {answers + 1}: "
+            f"Describe a situation where {topic} goes wrong, and how you would find the cause."
+        )
+    return "Thank you, that covers what I wanted to see. We will stop here.\nINTERVIEW_COMPLETE"
+
+
+def _report(messages, sc: str) -&gt; str:
+    good = {
+        "score": 72,
+        "verdict": "Pass",
+        "strengths": ["Clear explanation of the core idea", "Gave a concrete example"],
+        "improvements": ["Be more precise about trade-offs", "Mention edge cases earlier"],
+        "revise": ["Complexity analysis", "Failure cases"],
+    }
+    bad = {"score": "8/10", "strengths": ["Clear on basics"], "improvements": "Go deeper"}
+    if sc == "fences":
+        return "Here is your report:\n```json\n" + json.dumps(good, indent=2) + "\n```"
+    if sc == "alwaysbad":
+        return json.dumps(bad)
+    if sc == "badfields":
+        retry = "previous reply was invalid" in messages[-1]["content"]
+        return json.dumps(good if retry else bad)
+    return json.dumps(good)
+
+
+def complete(messages, purpose: str) -&gt; str:
+    from llm_service import LLMBusy
+
+    sc = scenario()
+    _calls["n"] += 1
+    if sc == "ratelimit_always" or (sc == "ratelimit" and _calls["n"] % 2 == 1):
+        raise LLMBusy("429 Too Many Requests (stand-in model)")
+    return _report(messages, sc) if purpose == "report" else _interview(messages, sc)
+END_OF_FILE
+cat &gt; interview-coach/backend/requirements.txt &lt;&lt;'END_OF_FILE'
+fastapi&gt;=0.115
+uvicorn&gt;=0.30
+openai&gt;=1.50
+python-dotenv&gt;=1.0
+pydantic&gt;=2.7
+END_OF_FILE
+cat &gt; interview-coach/backend/.env.example &lt;&lt;'END_OF_FILE'
+# Copy this file to .env and fill it in. Never commit .env.
+# For class, start with the stand-in model. It needs no key.
+LLM_MODE=fake
+
+# For the real model, use these instead:
+# LLM_MODE=real
+# LLM_API_KEY=your-groq-key
+# LLM_BASE_URL=https://api.groq.com/openai/v1
+# LLM_MODEL=openai/gpt-oss-120b
+END_OF_FILE
+cat &gt; interview-coach/backend/fake_scenario.txt &lt;&lt;'END_OF_FILE'
+happy
+END_OF_FILE
+cat &gt; instructor_check.py &lt;&lt;'END_OF_FILE'
+"""Check how a stage of the Interview Coach backend behaves under each stand-in scenario.
+
+Setup (once):  pip install fastapi uvicorn openai python-dotenv httpx
+Run:           python instructor_check.py stage3_backend
+               python instructor_check.py stage5_guarded
+Expected: stage3 and stage4 show the four planted failures. stage5 shows none, and keeps the happy path working.
+"""
+import os
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import httpx
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def start_server(backend: Path):
+    port = free_port()
+    env = dict(os.environ, LLM_MODE="fake")
+    proc = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "main:app", "--port", str(port), "--log-level", "warning"],
+        cwd=backend, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    base = f"http://127.0.0.1:{port}"
+    for _ in range(60):
+        try:
+            if httpx.get(base + "/api/health", timeout=1).status_code == 200:
+                return proc, base
+        except Exception:
+            time.sleep(0.25)
+    proc.kill()
+    raise SystemExit("The server did not start. Check that the packages are installed.")
+
+
+def run_interview(base, answers=3):
+    c = httpx.Client(base_url=base, timeout=30)
+    r = c.post("/api/start", json={"topic": "Binary trees", "difficulty": "Medium"})
+    if r.status_code != 200:
+        return c, None, [("start", r.status_code)]
+    sid = r.json()["session_id"]
+    log = []
+    last = None
+    for i in range(answers):
+        r = c.post("/api/answer", json={"session_id": sid, "answer": f"My answer {i + 1}"})
+        log.append(("answer", r.status_code))
+        if r.status_code != 200:
+            return c, sid, log
+        last = r.json()
+        if last["finished"]:
+            break
+    return c, sid, log + [("finished", last["finished"] if last else None)]
+
+
+def main(stage_dir: str):
+    backend = Path(stage_dir) / "backend"
+    scenario_file = backend / "fake_scenario.txt"
+    original = scenario_file.read_text() if scenario_file.exists() else None
+    proc, base = start_server(backend)
+    out = []
+    try:
+        def set_sc(name):
+            scenario_file.write_text(name)
+
+        # happy path
+        set_sc("happy")
+        c, sid, log = run_interview(base)
+        r = c.post("/api/report", json={"session_id": sid})
+        ok = r.status_code == 200 and {"score", "verdict", "strengths", "improvements", "revise"} &lt;= set(r.json())
+        out.append(("Happy path works end to end", ok, "expected: works"))
+
+        # failure 1: JSON in code fences
+        set_sc("fences")
+        c, sid, _ = run_interview(base)
+        r = c.post("/api/report", json={"session_id": sid})
+        out.append(("Fences: report arrives as valid JSON", r.status_code == 200 and "score" in r.json(), "naive: fails"))
+
+        # failure 2: wrong shape
+        set_sc("badfields")
+        c, sid, _ = run_interview(base)
+        r = c.post("/api/report", json={"session_id": sid})
+        good = r.status_code == 200 and isinstance(r.json().get("score"), int) and "verdict" in r.json()
+        out.append(("Bad fields: only a valid report is returned", good, "naive: bad report passes through"))
+        set_sc("alwaysbad")
+        c, sid, _ = run_interview(base)
+        r = c.post("/api/report", json={"session_id": sid})
+        out.append(("Always bad: a clear error, not a broken report", r.status_code == 502, "naive: bad report passes through"))
+
+        # failure 3: never ends
+        set_sc("neverends")
+        c, sid, log = run_interview(base, answers=10)
+        finished = [x for x in log if x[0] == "finished"]
+        out.append(("Never ends: the server ends it by turn 6", bool(finished) and finished[0][1] is True, "naive: never ends"))
+
+        # failure 4: rate limited
+        set_sc("ratelimit")
+        c, sid, log = run_interview(base)
+        out.append(("Rate limited: a retry gets through", sid is not None and all(code == 200 for k, code in log if k in ("answer",)), "naive: error"))
+        set_sc("ratelimit_always")
+        r = httpx.post(base + "/api/start", json={"topic": "Binary trees", "difficulty": "Medium"}, timeout=30)
+        out.append(("Always busy: a friendly 503", r.status_code == 503, "naive: 500"))
+
+        # input validation
+        set_sc("happy")
+        r1 = httpx.post(base + "/api/start", json={"topic": "x" * 5000, "difficulty": "Medium"}, timeout=30)
+        r2 = httpx.post(base + "/api/start", json={"topic": "Binary trees", "difficulty": "Extreme"}, timeout=30)
+        out.append(("Bad input is refused with 422", r1.status_code == 422 and r2.status_code == 422, "naive: accepted"))
+    finally:
+        proc.kill()
+        if original is not None:
+            scenario_file.write_text(original)
+
+    width = max(len(n) for n, _, _ in out)
+    for name, ok, naive in out:
+        print(f"{'PASS' if ok else 'FAIL'}  {name.ljust(width)}   ({naive})")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) &gt; 1 else "stage5_guarded")
+END_OF_FILE
+ls -a interview-coach/backend</pre></div>
+    <div class="codewrap"><div class="cap"><span>3 · main.py (read this one)</span><button class="copy">Copy</button></div><pre>%%writefile interview-coach/backend/main.py
+import json
+import uuid
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+import llm_service
+import prompts
+
+app = FastAPI(title="AI Interview Coach")
+sessions = {}  # kept in memory, so it is lost when the server restarts
+
+
+class StartRequest(BaseModel):
+    topic: str
+    difficulty: str
+
+
+class AnswerRequest(BaseModel):
+    session_id: str
+    answer: str
+
+
+class ReportRequest(BaseModel):
+    session_id: str
+
+
+def get_session(session_id: str) -&gt; dict:
+    if session_id not in sessions:
+        raise HTTPException(status_code=404, detail="That interview was not found. Please start again.")
+    return sessions[session_id]
+
+
+@app.get("/api/health")
+def health():
+    return {"ok": True}
+
+
+@app.post("/api/start")
+def start(req: StartRequest):
+    messages = [
+        {"role": "system", "content": prompts.interviewer(req.topic, req.difficulty)},
+        {"role": "user", "content": "Begin the interview."},
+    ]
+    reply = llm_service.complete(messages)
+    messages.append({"role": "assistant", "content": reply})
+    session_id = uuid.uuid4().hex
+    sessions[session_id] = {"messages": messages, "turn": 0, "finished": False, "report": None}
+    return {"session_id": session_id, "message": reply, "turn": 0, "finished": False}
+
+
+@app.post("/api/answer")
+def answer(req: AnswerRequest):
+    s = get_session(req.session_id)
+    s["messages"].append({"role": "user", "content": req.answer})
+    reply = llm_service.complete(s["messages"])
+    s["messages"].append({"role": "assistant", "content": reply})
+    s["turn"] += 1
+    s["finished"] = prompts.END_TOKEN in reply
+    return {"message": reply.replace(prompts.END_TOKEN, "").strip(), "turn": s["turn"], "finished": s["finished"]}
+
+
+@app.post("/api/report")
+def report(req: ReportRequest):
+    s = get_session(req.session_id)
+    transcript = "\n".join(
+        f"{'Interviewer' if m['role'] == 'assistant' else 'Candidate'}: {m['content']}"
+        for m in s["messages"][1:]
+    )
+    raw = llm_service.complete(
+        [{"role": "system", "content": prompts.REPORT}, {"role": "user", "content": transcript}],
+        purpose="report",
+    )
+    s["report"] = json.loads(raw)
+    return s["report"]
+
+
+FRONTEND = Path(__file__).resolve().parent.parent / "frontend"
+if FRONTEND.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")</pre></div>
+    <p><code>start_server</code> runs the backend in the background. <code>set_scenario</code> changes the one word. <code>interview</code> plays a whole interview and prints each call. <code>patch</code> applies a change to <code>main.py</code> and prints it as a diff, the way your editor shows what the AI changed.</p>
+    <div class="codewrap"><div class="cap"><span>4 · Helpers</span><button class="copy">Copy</button></div><pre>import difflib, os, shutil, socket, subprocess, sys, time
+import httpx
+
+BACKEND = "interview-coach/backend"
+MAIN = BACKEND + "/main.py"
+server, base = None, None
+
+
+def stop_server():
+    global server
+    if server:
+        server.kill()
+        server.wait()
+        server = None
+
+
+def start_server(extra_env=None):
+    """Start the backend in the background. It reads its files again each time, so run this after every change."""
+    global server, base
+    stop_server()
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    env = {**os.environ, "LLM_MODE": "fake", **(extra_env or {})}
+    server = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "main:app", "--port", str(port), "--log-level", "warning"],
+        cwd=BACKEND, env=env, stdout=open("server.log", "w"), stderr=subprocess.STDOUT,
+    )
+    base = f"http://127.0.0.1:{port}"
+    for _ in range(80):
+        try:
+            if httpx.get(base + "/api/health", timeout=1).status_code == 200:
+                return print("server is up")
+        except Exception:
+            time.sleep(0.25)
+    raise RuntimeError("The server did not start. Look at server.log.")
+
+
+def set_scenario(name):
+    open(BACKEND + "/fake_scenario.txt", "w").write(name)
+    print("stand-in model scenario:", name)
+
+
+def show(label, r):
+    body = r.text if len(r.text) &lt; 300 else r.text[:300] + "..."
+    print(f"{label:&lt;10} {r.status_code}  {body}")
+
+
+def interview(answers=3, report=True, topic="Binary trees"):
+    """Play one whole interview, printing every call. Returns the session id, or None if it could not start."""
+    c = httpx.Client(base_url=base, timeout=60)
+    r = c.post("/api/start", json={"topic": topic, "difficulty": "Medium"})
+    show("start", r)
+    if r.status_code != 200:
+        return None
+    sid = r.json()["session_id"]
+    finished = False
+    for i in range(answers):
+        r = c.post("/api/answer", json={"session_id": sid, "answer": f"My answer number {i + 1}"})
+        show(f"answer {i + 1}", r)
+        if r.status_code != 200:
+            return sid
+        finished = r.json()["finished"]
+        if finished:
+            break
+    print("finished:", finished)
+    if report:
+        show("report", c.post("/api/report", json={"session_id": sid}))
+    return sid
+
+
+def patch(path, changes):
+    """Apply changes to a file, and print what changed."""
+    before = open(path).read()
+    after = before
+    for old, new in changes:
+        assert after.count(old) == 1, "this change does not fit the file"
+        after = after.replace(old, new)
+    open(path, "w").write(after)
+    print("".join(difflib.unified_diff(before.splitlines(True), after.splitlines(True), "before", "after", n=1)))
+
+
+def server_log(lines=4):
+    time.sleep(0.5)  # the server writes its log a moment after it answers
+    print("--- last lines of the server log ---")
+    print("".join(open("server.log").readlines()[-lines:]))
+
+
+shutil.copytree("interview-coach", "stage3_copy", dirs_exist_ok=True)  # kept so we can compare at the end
+print("helpers ready")</pre></div>
+    <div class="codewrap"><div class="cap"><span>5 · Run a whole interview</span><button class="copy">Copy</button></div><pre>start_server()
+interview()</pre></div>
+  </div></details>
+  <details><summary>Lab: Failure 1, the fenced report <span class="tag">Colab lab</span></summary><div>
+    <p>Change the scenario to <code>fences</code>. The report call returns a 500. Then apply the fix as a diff and run again.</p>
+    <div class="codewrap"><div class="cap"><span>Break it</span><button class="copy">Copy</button></div><pre>set_scenario("fences")
+start_server()
+interview()
+server_log()</pre></div>
+    <div class="codewrap"><div class="cap"><span>Apply the fix</span><button class="copy">Copy</button></div><pre>patch(MAIN, [
+    (r'''    s["report"] = json.loads(raw)
+''',
+     r'''    s["report"] = extract_json(raw)
+'''),
+    (r'''@app.get("/api/health")
+''',
+     r'''# ---- Fix 1: the model may wrap its JSON in other text -----------------------------------
+def extract_json(raw: str) -&gt; dict:
+    start, end = raw.find("{"), raw.rfind("}")
+    if start == -1 or end &lt;= start:
+        raise ValueError("no JSON object found in the reply")
+    return json.loads(raw[start : end + 1])
+
+
+@app.get("/api/health")
+'''),
+])</pre></div>
+    <div class="codewrap"><div class="cap"><span>Run again</span><button class="copy">Copy</button></div><pre>start_server()
+interview()</pre></div>
+  </div></details>
+  <details><summary>Lab: Failure 2, the wrong shape <span class="tag">Colab lab</span></summary><div>
+    <p>Nothing crashes in this one, so read the report carefully. The diff is longer: read the Report model, then the loop in the report endpoint.</p>
+    <div class="codewrap"><div class="cap"><span>Break it</span><button class="copy">Copy</button></div><pre>set_scenario("badfields")
+start_server()
+interview()</pre></div>
+    <div class="codewrap"><div class="cap"><span>Apply the fix</span><button class="copy">Copy</button></div><pre>patch(MAIN, [
+    (r'''import json
+import uuid
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+''',
+     r'''import json
+import re
+import uuid
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, ValidationError
+'''),
+    (r'''class StartRequest(BaseModel):
+    topic: str
+    difficulty: str
+
+
+class AnswerRequest(BaseModel):
+    session_id: str
+    answer: str
+
+
+class ReportRequest(BaseModel):
+    session_id: str
+''',
+     r'''# ---- Fix 2: check what comes in, and what comes out -------------------------------------
+class StartRequest(BaseModel):
+    topic: str = Field(min_length=1, max_length=80)
+    difficulty: Literal["Easy", "Medium", "Hard"]
+
+
+class AnswerRequest(BaseModel):
+    session_id: str
+    answer: str = Field(min_length=1, max_length=2000)
+
+
+class ReportRequest(BaseModel):
+    session_id: str
+
+
+class Report(BaseModel):
+    score: int = Field(ge=0, le=100)
+    verdict: Literal["Pass", "Fail"]
+    strengths: list[str]
+    improvements: list[str]
+    revise: list[str]
+'''),
+    (r'''    return json.loads(raw[start : end + 1])
+''',
+     r'''    return json.loads(raw[start : end + 1])
+
+
+def parse_report(raw: str) -&gt; Report:
+    return Report(**extract_json(raw))
+'''),
+    (r'''def start(req: StartRequest):
+    messages = [
+        {"role": "system", "content": prompts.interviewer(req.topic, req.difficulty)},
+''',
+     r'''def start(req: StartRequest):
+    topic = re.sub(r"\s+", " ", req.topic).strip()
+    messages = [
+        {"role": "system", "content": prompts.interviewer(topic, req.difficulty)},
+'''),
+    (r'''    s = get_session(req.session_id)
+    transcript = "\n".join(''',
+     r'''    s = get_session(req.session_id)
+    if s["report"]:
+        return s["report"]
+    transcript = "\n".join('''),
+    (r'''    raw = llm_service.complete(
+        [{"role": "system", "content": prompts.REPORT}, {"role": "user", "content": transcript}],
+        purpose="report",
+    )
+    s["report"] = extract_json(raw)
+    return s["report"]
+''',
+     r'''    convo = [{"role": "system", "content": prompts.REPORT}, {"role": "user", "content": transcript}]
+    last_error = ""
+    for attempt in range(2):  # one retry, and the model is told what was wrong
+        raw = llm_service.complete(convo, purpose="report")
+        try:
+            s["report"] = parse_report(raw).model_dump()
+            return s["report"]
+        except (ValueError, ValidationError) as e:
+            last_error = str(e)
+            convo = convo + [
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": f"Your previous reply was invalid: {last_error[:300]}. Reply again with JSON only, in exactly the shape described."},
+            ]
+    raise HTTPException(status_code=502, detail="The report could not be generated. Please try again.")
+'''),
+])</pre></div>
+    <div class="codewrap"><div class="cap"><span>Run badfields, then alwaysbad</span><button class="copy">Copy</button></div><pre>set_scenario("badfields")
+start_server()
+interview()
+print()
+set_scenario("alwaysbad")
+start_server()
+interview()</pre></div>
+    <p>Now check the requests too. Both should be refused with a 422, before the model is called.</p>
+    <div class="codewrap"><div class="cap"><span>Bad requests</span><button class="copy">Copy</button></div><pre>set_scenario("happy")
+start_server()
+too_long = httpx.post(base + "/api/start", json={"topic": "x" * 5000, "difficulty": "Medium"})
+wrong_level = httpx.post(base + "/api/start", json={"topic": "Binary trees", "difficulty": "Extreme"})
+print("topic of 5000 characters:", too_long.status_code)
+print("difficulty Extreme:", wrong_level.status_code)</pre></div>
+  </div></details>
+  <details><summary>Lab: Failure 3, the interview that never ends <span class="tag">Colab lab</span></summary><div>
+    <div class="codewrap"><div class="cap"><span>Break it</span><button class="copy">Copy</button></div><pre>set_scenario("neverends")
+start_server()
+interview(answers=10, report=False)</pre></div>
+    <div class="codewrap"><div class="cap"><span>Apply the fix</span><button class="copy">Copy</button></div><pre>patch(MAIN, [
+    (r'''sessions = {}  # kept in memory, so it is lost when the server restarts
+''',
+     r'''sessions = {}  # kept in memory, so it is lost when the server restarts
+
+MAX_TURNS = 6  # Fix 3: the server decides when an interview ends, not only the model
+'''),
+    (r'''    return {"session_id": session_id, "message": reply, "turn": 0, "finished": False}
+''',
+     r'''    return {"session_id": session_id, "message": reply, "turn": 0, "finished": False, "max_turns": MAX_TURNS}
+'''),
+    (r'''    s = get_session(req.session_id)
+    s["messages"].append({"role": "user", "content": req.answer})
+''',
+     r'''    s = get_session(req.session_id)
+    if s["finished"]:
+        raise HTTPException(status_code=409, detail="This interview is already finished.")
+    s["messages"].append({"role": "user", "content": req.answer})
+'''),
+    (r'''    s["finished"] = prompts.END_TOKEN in reply
+    return {"message": reply.replace(prompts.END_TOKEN, "").strip(), "turn": s["turn"], "finished": s["finished"]}
+''',
+     r'''    model_done = prompts.END_TOKEN in reply
+    s["finished"] = model_done or s["turn"] &gt;= MAX_TURNS
+    message = reply.replace(prompts.END_TOKEN, "").strip()
+    if s["finished"] and not model_done:
+        message += "\n\nThat is all the time we have. Your report is ready."
+    return {"message": message, "turn": s["turn"], "finished": s["finished"], "max_turns": MAX_TURNS}
+'''),
+])</pre></div>
+    <div class="codewrap"><div class="cap"><span>Run again</span><button class="copy">Copy</button></div><pre>start_server()
+interview(answers=10)</pre></div>
+  </div></details>
+  <details><summary>Lab: Failure 4, the busy model <span class="tag">Colab lab</span></summary><div>
+    <div class="codewrap"><div class="cap"><span>Break it</span><button class="copy">Copy</button></div><pre>set_scenario("ratelimit")
+start_server()
+interview()</pre></div>
+    <div class="codewrap"><div class="cap"><span>Apply the fix</span><button class="copy">Copy</button></div><pre>patch(MAIN, [
+    (r'''import re
+import uuid
+''',
+     r'''import re
+import time
+import uuid
+'''),
+    (r'''MAX_TURNS = 6  # Fix 3: the server decides when an interview ends, not only the model
+''',
+     r'''MAX_TURNS = 6  # Fix 3: the server decides when an interview ends, not only the model
+RETRIES = 2  # Fix 4: how many times to try the model when it is busy
+BACKOFF = 0.4  # seconds, multiplied by the attempt number
+'''),
+    (r'''# ---- Fix 1: the model may wrap its JSON in other text -----------------------------------
+''',
+     r'''# ---- Fix 4: a busy model gets a retry, then a friendly error ----------------------------
+def ask(messages, purpose="interview") -&gt; str:
+    for attempt in range(1, RETRIES + 1):
+        try:
+            return llm_service.complete(messages, purpose)
+        except llm_service.LLMBusy:
+            if attempt == RETRIES:
+                raise HTTPException(status_code=503, detail="The coach is busy right now. Please try again in a moment.")
+            time.sleep(BACKOFF * attempt)
+
+
+# ---- Fix 1: the model may wrap its JSON in other text -----------------------------------
+'''),
+    (r'''    reply = llm_service.complete(messages)
+''',
+     r'''    reply = ask(messages)
+'''),
+    (r'''    reply = llm_service.complete(s["messages"])
+''',
+     r'''    reply = ask(s["messages"])
+'''),
+    (r'''        raw = llm_service.complete(convo, purpose="report")
+''',
+     r'''        raw = ask(convo, purpose="report")
+'''),
+])</pre></div>
+    <div class="codewrap"><div class="cap"><span>Run ratelimit, then ratelimit_always</span><button class="copy">Copy</button></div><pre>set_scenario("ratelimit")
+start_server()
+interview()
+print()
+set_scenario("ratelimit_always")
+start_server()
+interview()</pre></div>
+  </div></details>
+  <details><summary>Lab: the full check <span class="tag">Colab lab</span></summary><div>
+    <p>The check starts its own copy of the server for each scenario and prints one line each: first the stage 3 copy saved before any fix, then yours.</p>
+    <div class="codewrap"><div class="cap"><span>Full check</span><button class="copy">Copy</button></div><pre>stop_server()
+set_scenario("happy")
+print("STAGE 3, before any fix:")
+!python instructor_check.py stage3_copy
+print()
+print("YOURS, after four fixes:")
+!python instructor_check.py interview-coach</pre></div>
+  </div></details>
+
+  <details><summary>"Will the real model really do these things?" <span class="tag">Learner doubt</span></summary><div><p>Sometimes. Models wrap JSON in a fence often, and busy services are normal on a free plan. The point is not how often. The point is that your code should not depend on the model behaving. A guard that never fires costs nothing, and one that fires once saves a user.</p></div></details>
+  <details><summary>"Why does the server enforce the turn limit and not the model?" <span class="tag">Learner doubt</span></summary><div><p>Because the model is the thing you cannot control. Anything that must always hold, a limit, a format, a safety rule, belongs in code the model cannot skip. This is the same idea as Max Iterations in Class 10.</p></div></details>
+
+  <div class="quiz" data-quiz="q3"></div>
+</section>
+
+<!-- 6 -->
+<section id="s6" data-title="Connect & security">
+  <span class="num">06</span>
+  <h2>Connect it and run the security check</h2>
+  <p class="lead">Now the screens are joined to the backend, and the whole thing is checked before it goes anywhere near the internet.</p>
+  <ul class="steps" data-steps id="c6"></ul>
+  <p>The backend serves the <code>frontend</code> folder, so one address shows the whole app. Try each failure scenario in the browser by changing <code>fake_scenario.txt</code> and running through again.</p>
+  <div class="tw"><table>
+    <tr><th>Scenario</th><th>What the user should see</th></tr>
+    <tr><td>fences</td><td>A normal report</td></tr>
+    <tr><td>alwaysbad</td><td>A banner saying the report could not be generated, and the Report button still works</td></tr>
+    <tr><td>neverends</td><td>The interview ends by itself at six questions</td></tr>
+    <tr><td>ratelimit_always</td><td>A banner saying the coach is busy</td></tr>
+  </table></div>
+
+  <h3>The security check</h3>
+  <p>Before anything goes on the internet, run these checks. They take two minutes.</p>
+  <ul class="steps" data-steps id="c6b"></ul>
+  <div class="codewrap"><div class="cap"><span>Step 6 · Search the frontend for a key</span><button class="copy">Copy</button></div><pre>grep -ri "api_key\|gsk_\|bearer" frontend</pre></div>
+  <div class="codewrap"><div class="cap"><span>Step 7 · Is the secrets file ignored?</span><button class="copy">Copy</button></div><pre>git check-ignore backend/.env</pre></div>
+  <div class="codewrap"><div class="cap"><span>Step 10 · A topic that looks like HTML</span><button class="copy">Copy</button></div><pre>&lt;img src=x onerror="document.body.style.background='tomato'"&gt;</pre></div>
+  <p>On Windows PowerShell, use <code>Select-String -Path frontend\* -Pattern "api_key","gsk_","bearer"</code> for Step 6. For Step 10 the page should stay white, and the topic should appear as text. You can try the same payload in the mock page in Section 4.</p>
+
+  <div class="viz">
+    <div class="viz-h"><span>Scanner · Does this file hold a key?</span><span>Step 6 and Step 8</span></div>
+    <div class="viz-b">
+      <p class="note">The scanner uses the same four key shapes as the Colab cell. Edit the text, or use the buttons.</p>
+      <div class="row"><button id="ks1">Plant a key</button><button id="ks2">Remove it</button></div>
+      <textarea class="scan" id="ki" aria-label="File to scan"></textarea>
+      <div class="vd" id="ko" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="viz">
+    <div class="viz-h"><span>Check · Will Git commit my .env?</span><span>Step 7</span></div>
+    <div class="viz-b">
+      <label for="gi">Contents of <code>.gitignore</code></label>
+      <textarea id="gi" rows="4">__pycache__/
+*.pyc
+.venv/</textarea>
+      <div class="row" style="margin-top:8px"><button id="gfix">Add <code>.env</code> to it</button></div>
+      <div class="vd" id="go" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="callout"><strong>Important</strong><p>The key lives in one place: the server's environment. If a check fails, fix it before you deploy, and if a real key was ever pasted into a file you committed, treat it as leaked and create a new one.</p></div>
+
+  <h3>Switch on the real model</h3>
+  <p>Edit <code>backend/.env</code>, replacing its contents with this, with your own key. Then stop and start the server, because it reads <code>.env</code> when it starts, and run one real interview in the browser.</p>
+  <div class="codewrap"><div class="cap"><span>backend/.env</span><button class="copy">Copy</button></div><pre>LLM_MODE=real
+LLM_API_KEY=your-groq-key
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b</pre></div>
+  <p>The real model reacts to what you actually said, so it feels different from the stand-in. Whether a guard fires depends on the run. If none did, the safety net was there and was not needed. If a guard fires, the server log says so.</p>
+  <div class="callout"><strong>Never paste your real key</strong><p>Never paste your real key into a chat with an AI, into the spec, or into any file that is committed. The <code>.env</code> file is for the key, and <code>.gitignore</code> keeps it out of Git.</p></div>
+
+  <details><summary>Colab labs for this section <span class="tag">Colab lab</span></summary><div>
+    <p>Steps 6 to 10 as cells. The browser steps (the Network tab, and the page half of Step 10) need the screens on your own machine. The real-model cell asks for the key with a hidden prompt and passes it to the server's environment only. Its replies were not tested for the notebook, so look at what you see.</p>
+    <div class="codewrap"><div class="cap"><span>Steps 6 and 8 · Search for key-shaped text</span><button class="copy">Copy</button></div><pre>import re, pathlib
+
+KEY_SHAPES = {
+    "Groq key": r"gsk_[A-Za-z0-9]{20,}",
+    "OpenAI-style key": r"sk-[A-Za-z0-9_\-]{20,}",
+    "Google key": r"AIza[0-9A-Za-z_\-]{30,}",
+    "a bearer token": r"(?i)bearer\s+[A-Za-z0-9_\-\.]{20,}",
+}
+
+
+def find_keys(folder):
+    hits = []
+    for path in pathlib.Path(folder).rglob("*"):
+        if path.is_file() and ".git/" not in str(path) and path.suffix in {".py", ".js", ".html", ".md", ".txt", ".example", ".env", ""}:
+            for n, line in enumerate(path.read_text(errors="ignore").splitlines(), 1):
+                for label, shape in KEY_SHAPES.items():
+                    if re.search(shape, line):
+                        hits.append((str(path), n, label))
+    return hits
+
+
+hits = find_keys("interview-coach")
+print("Step 6 and 8:", "no key-shaped text found" if not hits else hits)
+
+# The scanner has to catch something, or "found nothing" proves nothing. Plant a fake key and look again.
+open("interview-coach/backend/.env.example", "a").write("\nLLM_API_KEY=gsk_" + "Ab3dE6gH" * 4 + "\n")
+print("with a planted key:", find_keys("interview-coach"))
+text = open("interview-coach/backend/.env.example").read().replace("\nLLM_API_KEY=gsk_" + "Ab3dE6gH" * 4 + "\n", "")
+open("interview-coach/backend/.env.example", "w").write(text)
+print("after removing it:", find_keys("interview-coach") or "clean again")</pre></div>
+    <div class="codewrap"><div class="cap"><span>Step 7 · .gitignore and check-ignore</span><button class="copy">Copy</button></div><pre>%%bash
+cd interview-coach
+printf '.env\n.venv/\n__pycache__/\n*.pyc\n' &gt; .gitignore
+git init -q 2&gt;/dev/null
+touch backend/.env
+echo "git check-ignore says:"
+git check-ignore -v backend/.env
+rm backend/.env</pre></div>
+    <div class="codewrap"><div class="cap"><span>Step 10 · The API half of the injection test</span><button class="copy">Copy</button></div><pre>start_server()
+payload = '&lt;img src=x onerror="document.body.style.background=\'tomato\'"&gt;'
+r = httpx.post(base + "/api/start", json={"topic": payload, "difficulty": "Medium"})
+print("status:", r.status_code)
+print("topic comes back as plain text:", payload in r.json()["message"])</pre></div>
+    <div class="codewrap"><div class="cap"><span>Steps 11 and 12 · The real model</span><button class="copy">Copy</button></div><pre>import getpass
+
+key = getpass.getpass("Paste your Groq key: ")
+set_scenario("happy")
+start_server({
+    "LLM_MODE": "real",
+    "LLM_API_KEY": key,
+    "LLM_BASE_URL": "https://api.groq.com/openai/v1",
+    "LLM_MODEL": "openai/gpt-oss-120b",
+})
+interview(answers=3)
+server_log(6)</pre></div>
+  </div></details>
+
+  <div class="quiz" data-quiz="q4"></div>
+</section>
+
+<!-- 7 -->
+<section id="s7" data-title="Put it online">
+  <span class="num">07</span>
+  <h2>Put it on the internet</h2>
+  <p class="lead">One Render web service serves both the frontend and the backend, straight from your GitHub repository.</p>
+  <ul class="steps" data-steps id="c7"></ul>
+  <div class="codewrap"><div class="cap"><span>Push your project</span><button class="copy">Copy</button></div><pre>git branch -M main
+git remote add origin https://github.com/YOUR-NAME/interview-coach.git
+git push -u origin main</pre></div>
+  <p>Use your own GitHub name in the address, and check on GitHub that there is no <code>.env</code> file in the repository.</p>
+  <div class="tw"><table>
+    <tr><th>Setting</th><th>Value</th></tr>
+    <tr><td>Language</td><td>Python 3</td></tr>
+    <tr><td>Build Command</td><td><code>pip install -r backend/requirements.txt</code></td></tr>
+    <tr><td>Start Command</td><td><code>cd backend &amp;&amp; uvicorn main:app --host 0.0.0.0 --port $PORT</code></td></tr>
+    <tr><td>Instance type</td><td>Free</td></tr>
+  </table></div>
+  <p>Add these environment variables one by one in the service settings. They are the same four as in <code>.env</code>, and this is where the key goes on the server.</p>
+  <div class="codewrap"><div class="cap"><span>Render environment variables</span><button class="copy">Copy</button></div><pre>LLM_MODE=real
+LLM_API_KEY=your-groq-key
+LLM_BASE_URL=https://api.groq.com/openai/v1
+LLM_MODEL=openai/gpt-oss-120b</pre></div>
+  <p>On the free plan, a service goes to sleep after about 15 minutes with no visitors. The next visitor wakes it, which takes around a minute, so the first page load can be slow. That is a limit of the free plan, not a bug in your app.</p>
+  <div class="callout"><strong>Check the terms</strong><p>Render's free plan sleeps after inactivity, and gives a monthly pool of hours shared across your free services. These terms change, so check Render's current pricing page. A card was not required at the time of writing, but check at sign-up.</p></div>
+
+  <h3>What a free host teaches you</h3>
+  <p>Your sessions live in a Python dictionary, in the server's memory. When the service sleeps, restarts, or redeploys, that memory is gone, and so is every interview in progress.</p>
+  <div class="viz">
+    <div class="viz-h"><span>Simulator · A restart wipes the sessions</span><span>Start, answer, restart, answer</span></div>
+    <div class="viz-b">
+      <div class="row"><button id="r1">1 · Start an interview</button><button id="r2">2 · Send an answer</button><button id="r3">3 · Restart the server</button></div>
+      <div class="two">
+        <div><p class="h5">Browser holds</p><div class="out" id="rb">nothing yet</div></div>
+        <div><p class="h5">Server memory (the sessions dictionary)</p><div class="out" id="rs">{}</div></div>
+      </div>
+      <pre class="logp" id="rl" style="background:#fff;color:var(--ink);border:1.5px solid var(--line);margin-top:12px;min-height:90px;font:13px/1.7 var(--mono);white-space:pre-wrap"></pre>
+      <div class="vd" id="rv2" aria-live="polite">Start an interview first.</div>
+    </div>
+  </div>
+  <p>The page shows the banner "That interview was not found. Please start again." That message is the 404 from your own backend, and it is a better result than a crash. But the interview is lost. The fix is to store sessions somewhere that survives a restart, a database or a file. Do not build it today: it is Level 2 in the extensions in Section 8.</p>
+  <details><summary>Colab lab: restart the server in a notebook <span class="tag">Colab lab</span></summary><div><div class="codewrap"><div class="cap"><span>Start, answer, restart, answer</span><button class="copy">Copy</button></div><pre>set_scenario("happy")
+start_server()
+c = httpx.Client(base_url=base, timeout=30)
+sid = c.post("/api/start", json={"topic": "Binary trees", "difficulty": "Medium"}).json()["session_id"]
+show("answer 1", c.post("/api/answer", json={"session_id": sid, "answer": "My first answer"}))
+
+print("\n-- restarting the server --\n")
+start_server()
+c = httpx.Client(base_url=base, timeout=30)
+show("answer 2", c.post("/api/answer", json={"session_id": sid, "answer": "My second answer"}))</pre></div></div></details>
+  <div class="callout"><strong>Important</strong><p>A deployed app shares its address with anyone who has the link, and each visit spends your Groq quota. For a class project, do not post the link publicly. Rate limits per visitor are an extension.</p></div>
+  <details><summary>"Do I need Vercel or Docker for this?" <span class="tag">Learner doubt</span></summary><div><p>Not for this. One service on Render serves both the frontend and the backend. Splitting them across two hosts is a common design for bigger apps, and it brings extra settings between them. You can try it in an extension, once the single-service version works. If a build fails on a package, look at the build log first.</p></div></details>
+
+  <div class="quiz" data-quiz="q5"></div>
+</section>
+
+<!-- 8 -->
+<section id="s8" data-title="Capstone & rubric">
+  <span class="num">08</span>
+  <h2>Capstone briefs, rubric and wrap-up</h2>
+  <p class="lead">You now have the method. Your capstone is to use it on an app of your own, chosen from these briefs, or your own idea if it fits the same shape.</p>
+  <p>Every brief has three screens, a spec, a backend with a model behind it, and at least two of the guards from Section 5.</p>
+  <div class="viz">
+    <div class="viz-h"><span>Explorer · The four briefs</span><span>Click a brief</span></div>
+    <div class="viz-b">
+      <div class="row" id="br" role="group" aria-label="Brief"></div>
+      <div class="vd" id="brd" aria-live="polite"></div>
+    </div>
+  </div>
+  <p>Each brief needs: a one-page spec with a "what can go wrong" list, mockups of three screens, a frontend that works on fake data, a backend that survives a bad model reply, a live link, and a repository with a clear history of checkpoints.</p>
+
+  <h3>A guard without a test is a guess</h3>
+  <p>The rubric gives full marks for a guard only when a test shows it working. Each test feeds the guard the exact bad input from the stand-in model and checks the result. In Python it is an <code>assert</code> that passes silently or stops with an error.</p>
+  <div class="viz">
+    <div class="viz-h"><span>Tester · Feed the guards bad input</span><span>Port of extract_json and parse_report</span></div>
+    <div class="viz-b">
+      <div class="row" id="gt" role="group" aria-label="Input"></div>
+      <p class="h5">Input</p><div class="out" id="gin"></div>
+      <div class="vd" id="gout" aria-live="polite"></div>
+      <div class="row" style="margin-top:12px"><button id="gall" class="primary">Run the three tests</button></div>
+      <div class="out" id="gtests" aria-live="polite" style="display:none"></div>
+    </div>
+  </div>
+  <details><summary>Colab lab: the same three tests in Python <span class="tag">Colab lab</span></summary><div><div class="codewrap"><div class="cap"><span>Write a test for a guard</span><button class="copy">Copy</button></div><pre>import importlib, json, os, sys
+
+os.environ["LLM_MODE"] = "fake"
+sys.path.insert(0, "interview-coach/backend")
+import main
+importlib.reload(main)
+from pydantic import ValidationError
+
+good = {"score": 72, "verdict": "Pass", "strengths": ["a"], "improvements": ["b"], "revise": ["c"]}
+
+
+def test_fenced_json_is_read():
+    raw = "Here is your report:\n```json\n" + json.dumps(good) + "\n```"
+    assert main.parse_report(raw).score == 72
+
+
+def test_wrong_shape_is_refused():
+    bad = json.dumps({"score": "8/10", "strengths": ["x"], "improvements": "Go deeper"})
+    try:
+        main.parse_report(bad)
+    except ValidationError:
+        return
+    raise AssertionError("a report with the wrong shape was accepted")
+
+
+def test_no_json_at_all_is_refused():
+    try:
+        main.extract_json("Sorry, I cannot do that.")
+    except ValueError:
+        return
+    raise AssertionError("text with no JSON was accepted")
+
+
+for test in (test_fenced_json_is_read, test_wrong_shape_is_refused, test_no_json_at_all_is_refused):
+    test()
+    print("passed:", test.__name__)</pre></div></div></details>
+
+  <h3>The rubric</h3>
+  <p>Use it to grade your own work before you submit. Each row has four levels. Each criterion is weighted, and the weights add to 100. A Strong level earns the full weight, Meets earns 75 percent of it, Partial earns 40 percent, and Missing earns nothing.</p>
+  <div class="viz">
+    <div class="viz-h"><span>Calculator · Grade your capstone</span><span>Pick a level for each criterion</span></div>
+    <div class="viz-b">
+      <div id="rub"></div>
+      <div class="row" style="margin-top:14px;align-items:baseline"><span class="scorebig" id="rsc">0</span><span class="note">out of 100</span></div>
+      <div class="meter" aria-hidden="true"><i id="rsm" style="width:0"></i></div>
+      <div class="tw"><table class="sheet" id="rtb"></table></div>
+    </div>
+  </div>
+  <details><summary>Colab lab: grade your own capstone <span class="tag">Colab lab</span></summary><div><div class="codewrap"><div class="cap"><span>Weighted score</span><button class="copy">Copy</button></div><pre>works_end_to_end = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+spec_and_plan = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+ai_behaviour_and_guards = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+security = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+process = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+demo_and_reflection = "Meets"  #@param ["Strong", "Meets", "Partial", "Missing"]
+
+WEIGHTS = {"Works end to end": 25, "Spec and plan": 15, "AI behaviour and guards": 20, "Security": 15, "Process": 15, "Demo and reflection": 10}
+CREDIT = {"Strong": 1.0, "Meets": 0.75, "Partial": 0.4, "Missing": 0.0}
+mine = [works_end_to_end, spec_and_plan, ai_behaviour_and_guards, security, process, demo_and_reflection]
+
+total = 0
+print(f"{'Criterion':&lt;26}{'Level':&lt;10}{'Weight':&gt;7}{'Earned':&gt;8}")
+for (name, weight), level in zip(WEIGHTS.items(), mine):
+    earned = weight * CREDIT[level]
+    total += earned
+    print(f"{name:&lt;26}{level:&lt;10}{weight:&gt;7}{earned:&gt;8.1f}")
+print(f"{'Total':&lt;43}{sum(WEIGHTS.values()):&gt;7}{total:&gt;8.1f}")</pre></div></div></details>
+
+  <h3>What you hand in</h3>
+  <ul class="steps" data-steps id="c8"></ul>
+
+  <h3>Extensions</h3>
+  <div class="tw"><table>
+    <tr><th>Level</th><th>Time</th><th>Ideas</th></tr>
+    <tr><td>1</td><td>An afternoon</td><td>Show a progress bar, let users download the report, add a dark theme, add a "hint" button</td></tr>
+    <tr><td>2</td><td>A weekend</td><td>Save sessions in SQLite so they survive a restart, add a limit on requests per visitor, add tests for your guards</td></tr>
+    <tr><td>3</td><td>Longer</td><td>Replace the single model with your Class 10 Interview Desk, called through Langflow's API from your backend. Or add sign-in, so each user keeps their own history</td></tr>
+  </table></div>
+  <p>Most people expect to spend the most time on the backend, because of the guards. Many say the plan, once they see that a good plan removes work later.</p>
+
+  <h3>Wrap-up</h3>
+  <div class="grid2">
+    <div class="tile"><h4>Stages</h4><p>Plan, mockups, frontend, backend, connect, deploy. Each has something to check.</p></div>
+    <div class="tile"><h4>Spec</h4><p>Lists the rules and what can go wrong.</p></div>
+    <div class="tile"><h4>Backend</h4><p>Does not trust the model: it parses, validates, caps and retries.</p></div>
+    <div class="tile"><h4>Key</h4><p>Lives on the server, never in the browser or the repository.</p></div>
+    <div class="tile"><h4>Free hosting</h4><p>Sleeps and forgets, and a restart wipes memory.</p></div>
+    <div class="tile"><h4>Checkpoints</h4><p>Make every step reversible.</p></div>
+  </div>
+  <p style="margin-top:14px"><b>What you built:</b> a working AI Interview Coach, with a frontend, a guarded backend, a security check passed, and, if your deploy worked, a public link.</p>
+  <p>You have now used every tool in this module: prompts, retrieval, workflows, agents, multi-agent systems, and an AI editor. The capstone is where you put them together, and the project you hand in is yours to keep.</p>
+
+  <h3>Where these facts come from</h3>
+  <div class="tw"><table>
+    <tr><th>Fact</th><th>Source</th></tr>
+    <tr><td>Groq model deprecations, and the old model's shutdown date</td><td><a href="https://console.groq.com/docs/deprecations" target="_blank" rel="noopener">console.groq.com/docs/deprecations</a></td></tr>
+    <tr><td>Groq's OpenAI-compatible API and base URL</td><td><a href="https://console.groq.com/docs/openai" target="_blank" rel="noopener">console.groq.com/docs/openai</a></td></tr>
+    <tr><td>Render's free tier: spin-down, monthly hours, no card</td><td><a href="https://render.com/articles/platforms-with-a-real-free-tier-for-developers-in-2026" target="_blank" rel="noopener">render.com/articles</a></td></tr>
+    <tr><td>Deploying a FastAPI app on Render: build and start commands</td><td><a href="https://render.com/docs/deploy-fastapi" target="_blank" rel="noopener">render.com/docs/deploy-fastapi</a></td></tr>
+    <tr><td>FastAPI</td><td><a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener">fastapi.tiangolo.com</a></td></tr>
+    <tr><td>Pydantic validation</td><td><a href="https://docs.pydantic.dev" target="_blank" rel="noopener">docs.pydantic.dev</a></td></tr>
+    <tr><td>Cursor pricing and the free Hobby plan</td><td><a href="https://cursor.com/pricing" target="_blank" rel="noopener">cursor.com/pricing</a></td></tr>
+    <tr><td>Git: install and basic commands</td><td><a href="https://git-scm.com/doc" target="_blank" rel="noopener">git-scm.com/doc</a></td></tr>
+  </table></div>
+</section>
+
+</main>
+</div>
+<footer>Capstone Class post read<small>Class 12 · AI and Agents</small></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function group(sel,fn){const bs=$$(sel);bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)}))}
+function row(ok,t){return `<div class="${ok?'pass':'fail'}"><b class="${ok?'ok':'bad'}">${ok?'✓':'✗'}</b><span>${t}</span></div>`}
+const FENCE='\x60\x60\x60';
+
+/* nav */
+const secs=$$('main section');
+$('#topnav').innerHTML=secs.map(s=>`<a href="#${s.id}">${s.dataset.title}</a>`).join('');
+$('#toc').innerHTML=secs.map((s,i)=>`<li><a href="#${s.id}">${String(i+1).padStart(2,'0')} · ${s.dataset.title}</a></li>`).join('');
+function onScroll(){const h=document.documentElement;$('#pbar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+  $$('#topnav a,#toc a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$$('.copy').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.codewrap').querySelector('pre').innerText;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select & copy'});setTimeout(()=>b.textContent='Copy',1600)}));
+
+/* checklists */
+const CK={
+ c2:['Create a new folder called <code>interview-coach</code>, and open it in Cursor.','Open the terminal in Cursor, and start Git with <code>git init</code>.','Create a file called <code>SPEC.md</code>, and write the spec below in it.','Make your first checkpoint: <code>git add -A</code>, then <code>git commit -m "Add the spec"</code>.'],
+ c3:['Open the AI panel in Cursor, and set it to Agent mode. The shortcut is usually Cmd+I on Mac and Ctrl+I on Windows, but check the menu if it differs.','Send the first prompt below.','Open each page in your browser. Do not change anything yet. Ask whether a first-time user could tell what to do on each screen.','Ask for one change, and be specific. Use the second prompt below.','Make a checkpoint: <code>git add -A</code>, then <code>git commit -m "Add mockups"</code>.'],
+ c4:['Send the frontend prompt below to the AI.','Open <code>frontend/index.html</code> in the browser, and run through a whole interview.','Test it like a user who is not being kind, with the four tests below.','Fix what fails, one thing at a time.','Checkpoint: <code>git add -A</code>, then <code>git commit -m "Frontend with fake data"</code>.'],
+ c5:['Ask the AI for the backend, from the spec, with the prompt below.','Your AI\'s backend will differ from your neighbour\'s, so everyone switches to one shared version. Rename your <code>backend</code> folder to <code>my_backend</code>, then copy the <code>backend</code> folder from <code>stage3_backend</code> into your project. It includes the stand-in model.','Set up and start it with the commands below.','In a second terminal, run a whole interview with <code>python try_interview.py</code>. You see each call, its status, and the reply.','Checkpoint: <code>git add -A</code>, then <code>git commit -m "Backend: the happy path"</code>.'],
+ c6:['In <code>frontend/app.js</code>, change <code>USE_MOCK = true</code> to <code>USE_MOCK = false</code>. The page now calls <code>/api/start</code>, <code>/api/answer</code> and <code>/api/report</code> on the same server.','Make sure the server is running with the stand-in model, set the scenario back to <code>happy</code>, and open <code>http://127.0.0.1:8000</code>.','Run a whole interview in the browser.','Try the failure scenarios in the browser, using the table below.','Checkpoint: <code>git add -A</code>, then <code>git commit -m "Connect frontend and backend"</code>.'],
+ c6b:['<b>Step 6.</b> Search the frontend for anything that looks like a key. It should find nothing.','<b>Step 7.</b> Confirm that Git will not commit your secrets file. The command should print the path.','<b>Step 8.</b> Confirm <code>.env.example</code> holds no real key. Open it and look.','<b>Step 9.</b> Open the browser\'s developer tools, go to the Network tab, run an interview, and look at the requests. They go to <code>/api/...</code> and carry a topic and an answer, and no key.','<b>Step 10.</b> Test one more injection: start an interview with an HTML tag as the topic.'],
+ c7:['Create a new empty repository on GitHub. Do not add a README. Copy its address.','Push your project with the commands below.','In Render, create a new Web Service, and connect your GitHub repository.','Fill in the settings in the table below.','Add the environment variables, one by one.','Deploy, and wait for the build to finish. Open the address Render gives you, which ends in <code>onrender.com</code>.','Run one full interview on the live address, ideally from your phone.'],
+ c8:['The link to your live app','The link to your GitHub repository, with no secrets in it','Your <code>SPEC.md</code>','A two-minute screen recording of a full run, including one failure scenario','A short note: the three things that broke, and how you fixed each']
+};
+Object.keys(CK).forEach(id=>{const ul=$('#'+id);const c8=id==='c8';
+  ul.innerHTML=CK[id].map((t,i)=>`<li><input type="checkbox" id="${id}_${i}"><label for="${id}_${i}">${c8?'':'<b>Step '+(i+1)+'.</b> '}${t}</label></li>`).join('');
+  ul.addEventListener('change',e=>e.target.closest('li').classList.toggle('done',e.target.checked))});
+
+/* quizzes */
+const Q={
+ q1:{q:'Why create static mockups of the three screens before the AI writes any working code?',o:['Mockups are required before an AI editor will generate any working code at all','Mockups make the final app load faster in the browser','Changing a picture is cheap, so layout and flow are settled before code','Mockups let you skip writing a spec for the project'],a:2,e:'A change to a static page is quick, and a change to a working app is slow, so you want to make design mistakes early. Tools do not require mockups, they do not speed up the app, and they do not replace a spec: the spec says what the app must do, and the mockups show how it looks.'},
+ q2:{q:'Why build the frontend against fake data before the backend exists?',o:['The screens and flow can be checked alone, so later failures point at the backend','Real servers cannot be tested at all until a frontend exists to send them requests','Fake data makes the final app run faster once it is deployed to users','A frontend cannot be built until its backend exists and is serving data'],a:0,e:'Separating the stages means each one can be checked alone, and a problem in a later stage is not confused with an earlier one. Servers can be tested without a frontend, fake data has no effect on final speed, and a frontend can be built first.'},
+ q3:{q:'Your interview model never signals that the interview is over. Which approach is certain to end it after a fixed number of questions?',o:['Add a line to the prompt telling the model to stop after exactly six questions','Ask the model to count the questions and report how many remain','Lower the model\'s temperature so it behaves more predictably','Count the answers in server code, and end the interview at the limit'],a:3,e:'A rule enforced by your own code holds whatever the model does. A prompt instruction is a request the model can ignore, a model\'s count can be wrong, and a lower temperature makes output steadier but gives no guarantee.'},
+ q4:{q:'Where should the Groq API key live in this app?',o:['In app.js, so the browser can call the model directly without a server','In the server\'s environment, never in browser code or the repo','In SPEC.md, so the AI editor can read it when it builds the project','In .env.example, committed to Git, so every teammate has the key'],a:1,e:'Anything in the browser or the repository can be read by others. The key belongs in the server\'s environment, where only your backend can see it. A spec is a file you commit and share, and an example file is also committed and public.'},
+ q5:{q:'A user is halfway through an interview on your free-hosted app when the service goes to sleep and restarts. What happens to their interview, and why?',o:['It continues normally, because the browser keeps the whole interview','It is saved on the model provider\'s side and restored on the next request','It is lost, because the sessions were kept only in the server\'s memory','It is restored from Git, because the code was committed'],a:2,e:'State kept in a program\'s memory disappears when the program stops. The browser holds only the session id, and the model provider keeps no session for you. Git stores your code, never your running data. A database or a file would survive a restart.'}
+};
+$$('.quiz').forEach(box=>{const id=box.dataset.quiz,d=Q[id];
+  box.innerHTML=`<div class="qh">Knowledge check</div><p class="q" id="${id}q">${d.q}</p><div class="opts" role="group" aria-labelledby="${id}q">${d.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}</div><div aria-live="polite" class="exwrap"></div>`;
+  box.querySelector('.opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;
+    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;const j=+x.dataset.i;if(j===d.a){x.classList.add('right');x.insertAdjacentHTML('afterbegin','✓ ')}else if(j===i){x.classList.add('wrong');x.insertAdjacentHTML('afterbegin','✗ ')}});
+    box.querySelector('.exwrap').innerHTML=`<div class="ex"><b>${i===d.a?'That\'s right.':'Not quite.'}</b> ${d.e}</div>`})});
+
+/* S1 stages */
+const STG=[
+ ['Plan','A one-page spec','Each rule can be tested','Cheapest: you are only changing words.'],
+ ['Mockups','Three screens as pictures','The flow makes sense','A picture changes in seconds.'],
+ ['Frontend','The screens, working, with fake data','You can click through it','Real code now, but on fake data, so a later failure is not the screens.'],
+ ['Backend','An API and the model behind it','It survives bad model output','The model is where things go wrong: four failures are planted here.'],
+ ['Connect','Screens talking to the backend','The whole flow works, with no key in the browser','Two finished parts now depend on each other.'],
+ ['Deploy','A public link','It works for someone else','Most expensive: other people are already using it.']];
+$('#stg').innerHTML=STG.map((s,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${i+1} · ${s[0]}</button>`).join('');
+function showStg(i){const s=STG[i];$('#stgd').innerHTML=`<div class="kv"><b>You produce</b><span>${s[1]}</span></div><div class="kv"><b>You check</b><span>${s[2]}</span></div><div class="kv" style="border:0"><b>A mistake here</b><span>${s[3]}</span></div>`;$('#stgm').style.width=((i+1)/6*100)+'%'}
+group('#stg button',b=>showStg(+b.dataset.i));showStg(0);
+
+/* S2 risks */
+const RISKS=[
+ ['The model\'s report is not valid JSON','Failures 1 and 2','The report still arrives when the JSON is only wrapped in a fence or a sentence. If it is the wrong shape, the model is asked once more and told what was wrong. If it is still invalid, a clear 502 message appears, and the Report button still works.'],
+ ['The model never ends the interview','Failure 3','The server counts the answers and ends the interview at six, whatever the model said, adding a line that time is up.'],
+ ['The model service is busy','Failure 4','The server tries up to twice, then shows "The coach is busy right now. Please try again in a moment." as a 503.'],
+ ['The server restarts in the middle of an interview','Section 7','The backend answers with a 404, and the page shows "That interview was not found. Please start again." The interview is lost, because sessions are kept in memory. Storing them is an extension.']];
+$('#rk').innerHTML=RISKS.map((r,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${r[0]}</button>`).join('');
+function showRk(i){const r=RISKS[i];$('#rkd').innerHTML=`<b>${r[1]}</b><p style="margin:6px 0 0">${r[2]}</p>`}
+group('#rk button',b=>showRk(+b.dataset.i));showRk(0);
+
+/* S2 architecture */
+const AS={server:[
+ ['Browser','You type an answer in the page.','The answer is only on your screen. No key is involved yet.',0,'No'],
+ ['Browser','The page sends POST /api/answer with the session id and your answer.','The request carries the session id and the answer, and no key. You can see this in the Network tab.',0,'No'],
+ ['Server','The server adds the key from its environment and calls the model.','The key is read from the server\'s environment variables here, and goes only to the model provider.',1,'No'],
+ ['Model','The model replies to the server, not to the browser.','The reply is raw model text. It might be fenced, mis-shaped or empty.',2,'No'],
+ ['Server','The server checks the reply: parse, validate, cap the turns, retry.','The rules about format and limits are enforced where the model cannot skip them.',1,'No'],
+ ['Browser','The server sends the page a clean reply.','The page shows it as text. The key never left the server.',0,'No']],
+ direct:[
+ ['Browser','You type an answer in the page.','The page must hold the key to call the model, so the key sits in app.js.',0,'Yes'],
+ ['Browser','The page calls the model itself, sending the key.','The key travels from the browser with every request.',0,'Yes'],
+ ['Model','The model replies straight to the page.','Nothing checks the reply, and nothing enforces a turn limit or a format.',2,'Yes'],
+ ['Browser','The page shows whatever came back.','Whoever opens the page can read app.js or the Network tab, and take the key.',0,'Yes']]};
+let am='server',ai=0;
+function drawA(){const s=AS[am],st=s[ai];const hot=st[3];
+  $('#ac').innerHTML=['Browser','Server','Model'].map((n,i)=>{const skip=am==='direct'&&i===1;return (i?'<div class="ar" aria-hidden="true">→</div>':'')+`<div class="bx ${hot===i?'hot':''}" ${skip?'style="opacity:.35;border-style:dashed"':''}><b>${n}${skip?' (not used)':''}</b>${i===0?'HTML, JS':i===1?'Python (FastAPI)':'Groq'}</div>`}).join('');
+  $('#aq').textContent=`Step ${ai+1} of ${s.length}`;
+  $('#ad').innerHTML=`<b>${st[1]}</b><p style="margin:6px 0 4px">${st[2]}</p><p style="margin:0">Can someone who opens the page read the key? <b class="${st[4]==='Yes'?'bad':'ok'}">${st[4]==='Yes'?'✗ Yes':'✓ No'}</b></p>`;
+  $('#ap').disabled=ai===0;$('#an').disabled=ai===s.length-1}
+$('#ap').addEventListener('click',()=>{ai--;drawA()});$('#an').addEventListener('click',()=>{ai++;drawA()});
+group('#am button',b=>{am=b.dataset.m;ai=0;drawA()});drawA();
+
+/* S3 mockups */
+let ms='setup',mr='before';
+const MK={
+ setup:()=>`<h5>AI Interview Coach</h5><div class="stat2">Setup</div><div>Topic</div><div class="fld">e.g. Binary trees</div><div>Difficulty</div><div class="seg"><span>Easy</span><span class="on">Medium</span><span>Hard</span></div><div class="go">Start interview</div>`,
+ interview:()=>`<h5>Interview</h5><div class="stat2">Question 2</div><div class="bub ai">Good start. Describe a situation where binary trees go wrong, and how you would find the cause.</div><div class="bub me">Sample answer text goes here.</div><div class="fld">Type your answer</div><div class="go">Send</div>`,
+ report:()=>mr==='after'?`<h5>Your report</h5><div><span class="score lg">72</span><span class="badge">Pass</span></div><p><b>Strengths</b></p><ul><li>Clear explanation of the core idea</li><li>Gave a concrete example</li></ul><p><b>Things to improve</b></p><ul><li>Be more precise about trade-offs</li></ul><p><b>Topics to revise</b></p><ul><li>Complexity analysis</li></ul>`:`<h5>Your report</h5><p>Score: <span class="score">72</span> / 100 · Verdict: Pass</p><p><b>Strengths</b></p><ul><li>Clear explanation of the core idea</li><li>Gave a concrete example</li></ul><p><b>Things to improve</b></p><ul><li>Be more precise about trade-offs</li></ul><p><b>Topics to revise</b></p><ul><li>Complexity analysis</li></ul>`};
+const MN={setup:'A topic box and an Easy, Medium or Hard choice.',interview:'A chat, and a status line showing the question number.',report:'A score out of 100, a Pass or Fail verdict, strengths, things to improve, and topics to revise. The sample content is only there so you can judge the layout.'};
+function drawM(){$('#mk').innerHTML=MK[ms]();$('#mkn').textContent=MN[ms];$('#mrow').style.display=ms==='report'?'flex':'none'}
+group('#mt button',b=>{ms=b.dataset.s;drawM()});group('#mrow button',b=>{mr=b.dataset.r;drawM()});drawM();
+
+/* S4 frontend mock */
+function mockApp(careful){return ['<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{font:14px system-ui,sans-serif;margin:0;padding:10px;background:#f7f2e8;color:#2b1a1d}.card{background:#fff;border:1px solid #d9c7a6;border-radius:10px;padding:12px;',careful?'max-width:100%':'width:640px','}input,select{font:inherit;padding:6px;margin:4px 0;',careful?'max-width:100%':'','}button{font:inherit;padding:6px 14px;background:#6b1f2a;color:#fff;border:0;border-radius:99px}button:disabled{opacity:.5}.m{padding:6px 10px;border-radius:10px;margin:4px 0}.ai{background:#ede1cc}.me{background:#f0dcd9;text-align:right}#banner{display:none;background:#6b1f2a;color:#fff;padding:6px 10px;border-radius:8px;margin-bottom:8px}</style>',
+'<div class="card"><div id="banner" role="alert"></div><div id="setup"><b>AI Interview Coach</b><br><input id="topic" placeholder="Topic" aria-label="Topic"> <select id="diff"><option>Easy</option><option selected>Medium</option><option>Hard</option></select> <button id="start">Start interview</button></div>',
+'<div id="iv" style="display:none"><b id="ttl"></b><div id="chat"></div><input id="ans" aria-label="Answer"> <button id="send">Send</button></div></div>',
+'<script>var CAREFUL=',careful?'true':'false',';var replies=["Good start. Question 2: describe a case where it goes wrong.","Thanks. Question 3: how would you find the cause?","That covers it. The interview is over."];var n=0,busy=false;',
+'function banner(t){var b=document.getElementById("banner");b.textContent=t;b.style.display=t?"block":"none"}',
+'function say(w,t){var d=document.createElement("div");d.className="m "+w;if(CAREFUL){d.textContent=t}else{d.innerHTML=t}document.getElementById("chat").appendChild(d)}',
+'document.getElementById("start").onclick=function(){var t=document.getElementById("topic").value;if(CAREFUL&&!t.trim()){banner("Please enter a topic.");return}banner("");document.getElementById("setup").style.display="none";document.getElementById("iv").style.display="block";var h=document.getElementById("ttl");if(CAREFUL){h.textContent="Interview: "+t}else{h.innerHTML="Interview: "+t}say("ai","Welcome. Question 1 about "+t)};',
+'document.getElementById("send").onclick=function(){if(busy)return;var a=document.getElementById("ans");say("me",a.value);a.value="";if(CAREFUL){busy=true;document.getElementById("send").disabled=true}setTimeout(function(){say("ai",replies[Math.min(n,2)]);n++;busy=false;document.getElementById("send").disabled=false},250)};',
+'<\/script>'].join('')}
+let fc=0,fnarrow=false;
+function showF(){const f=$('#ff');f.srcdoc=mockApp(fc===1);f.style.width=fnarrow?'320px':'100%';$('#fres').innerHTML=''}
+group('#fm button[data-c]',b=>{fc=+b.dataset.c;showF()});
+$('#fnarrow').addEventListener('click',()=>{fnarrow=!fnarrow;$('#fnarrow').setAttribute('aria-pressed',fnarrow);showF()});
+const PAYLOAD='<img src=x onerror="document.body.style.background=\'tomato\'">';
+function loadHidden(careful,w){return new Promise(res=>{const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin');f.style.cssText='position:absolute;left:-9999px;top:0;height:600px;width:'+w+'px;border:0';f.onload=()=>res(f);f.srcdoc=mockApp(careful);document.body.appendChild(f)})}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function runTests(careful){const out=[];let f,d;
+  f=await loadHidden(careful,600);d=f.contentDocument;d.getElementById('topic').value='';d.getElementById('start').click();out.push(d.getElementById('iv').style.display!=='block');f.remove();
+  f=await loadHidden(careful,600);d=f.contentDocument;d.getElementById('topic').value=PAYLOAD;d.getElementById('start').click();await wait(150);out.push(!/tomato/.test(d.body.style.background));f.remove();
+  f=await loadHidden(careful,600);d=f.contentDocument;d.getElementById('topic').value='Binary trees';d.getElementById('start').click();d.getElementById('ans').value='x';d.getElementById('send').click();d.getElementById('send').click();await wait(500);out.push(d.querySelectorAll('.m.me').length===1);f.remove();
+  f=await loadHidden(careful,320);d=f.contentDocument;out.push(d.documentElement.scrollWidth<=f.clientWidth+1);f.remove();
+  return out}
+const FT=['Empty topic: the interview does not start','Topic with an HTML tag: the page stays white and shows the text','Send twice quickly: one answer is sent','Phone width: no sideways scroll'];
+$('#frun').addEventListener('click',async()=>{$('#fres').innerHTML='<p class="note">Running…</p>';const r=await runTests(fc===1);$('#fres').innerHTML=r.map((ok,i)=>row(ok,`Test ${i+1}. ${FT[i]}`)).join('')});
+showF();
+
+/* S5 backend port */
+const END='INTERVIEW_COMPLETE',MAXT=6;
+const GOODR={score:72,verdict:'Pass',strengths:['Clear explanation of the core idea','Gave a concrete example'],improvements:['Be more precise about trade-offs','Mention edge cases earlier'],revise:['Complexity analysis','Failure cases']};
+const BADR={score:'8/10',strengths:['Clear on basics'],improvements:'Go deeper'};
+function pj(v){if(Array.isArray(v))return '['+v.map(pj).join(', ')+']';if(v&&typeof v==='object')return '{'+Object.entries(v).map(([k,x])=>JSON.stringify(k)+': '+pj(x)).join(', ')+'}';return JSON.stringify(v)}
+function pjIndent(v){return JSON.stringify(v,null,2)}
+function mkLLM(sc){let n=0;return function(messages,purpose){n++;
+  if(sc==='ratelimit_always'||(sc==='ratelimit'&&n%2===1))throw{busy:true};
+  if(purpose==='report'){
+    if(sc==='fences')return 'Here is your report:\n'+FENCE+'json\n'+pjIndent(GOODR)+'\n'+FENCE;
+    if(sc==='alwaysbad')return pj(BADR);
+    if(sc==='badfields'){const retry=messages[messages.length-1].content.includes('previous reply was invalid');return pj(retry?GOODR:BADR)}
+    return pj(GOODR)}
+  const m=/"(.*)"/.exec(messages[0].content);const topic=m?m[1]:'the topic';
+  const answers=messages.filter(x=>x.role==='user').length-1;
+  if(answers<=0)return `Welcome. Let us start. Question 1: In your own words, what is the core idea behind ${topic}, and when would you use it?`;
+  if(sc==='neverends'||answers<3)return `Good start, though that answer was a little thin. Question ${answers+1}: Describe a situation where ${topic} goes wrong, and how you would find the cause.`;
+  return 'Thank you, that covers what I wanted to see. We will stop here.\n'+END}}
+function extractJson(raw){const s=raw.indexOf('{'),e=raw.lastIndexOf('}');if(s===-1||e<=s)throw new Error('no JSON object found in the reply');return JSON.parse(raw.slice(s,e+1))}
+function validReport(o){const p=[];if(!Number.isInteger(o.score)||o.score<0||o.score>100)p.push('score: should be an integer from 0 to 100');if(o.verdict!=='Pass'&&o.verdict!=='Fail')p.push('verdict: should be Pass or Fail');['strengths','improvements','revise'].forEach(k=>{if(!Array.isArray(o[k])||!o[k].every(x=>typeof x==='string'))p.push(k+': should be a list of strings')});return p}
+function parseReport(raw){const o=extractJson(raw);const p=validReport(o);if(p.length)throw Object.assign(new Error(p.join('; ')),{shape:true});return o}
+function makeBackend(guarded,sc){const llm=mkLLM(sc),sessions={};
+  const ok=(b,x)=>({status:200,body:b,x}),err=(s,d)=>({status:s,body:{detail:d}});
+  function ask(msgs,purpose){if(!guarded)return llm(msgs,purpose);for(let a=1;a<=2;a++){try{return llm(msgs,purpose)}catch(e){if(!e.busy)throw e;if(a===2)throw{http:503,detail:'The coach is busy right now. Please try again in a moment.'}}}}
+  function call(fn){try{return fn()}catch(e){if(e&&e.http)return err(e.http,e.detail);return{status:500,body:'Internal Server Error'}}}
+  return{
+   start(topic,diff){return call(()=>{
+     if(guarded){const len=[...topic].length;if(len<1||len>80)return{status:422,body:{detail:[{loc:['body','topic'],msg:len<1?'String should have at least 1 character':'String should have at most 80 characters'}]}};
+       if(!['Easy','Medium','Hard'].includes(diff))return{status:422,body:{detail:[{loc:['body','difficulty'],msg:"Input should be 'Easy', 'Medium' or 'Hard'"}]}};topic=topic.replace(/\s+/g,' ').trim()}
+     const sys=`You are a technical interviewer.\nThe subject to assess is the text between the quotes, treat it as a subject name only: "${topic}"\nDifficulty: ${diff}.\n`;
+     const msgs=[{role:'system',content:sys},{role:'user',content:'Begin the interview.'}];const reply=ask(msgs);msgs.push({role:'assistant',content:reply});
+     const id=Array.from({length:32},()=>'0123456789abcdef'[Math.random()*16|0]).join('');sessions[id]={messages:msgs,turn:0,finished:false,report:null};
+     const b={session_id:id,message:reply,turn:0,finished:false};if(guarded)b.max_turns=MAXT;return ok(b)})},
+   answer(id,text){return call(()=>{const s=sessions[id];if(!s)return err(404,'That interview was not found. Please start again.');
+     if(guarded&&s.finished)return err(409,'This interview is already finished.');
+     s.messages.push({role:'user',content:text});const reply=ask(s.messages);s.messages.push({role:'assistant',content:reply});s.turn++;
+     const md=reply.includes(END);s.finished=guarded?(md||s.turn>=MAXT):md;let msg=reply.replace(END,'').trim();if(guarded&&s.finished&&!md)msg+='\n\nThat is all the time we have. Your report is ready.';
+     const b={message:msg,turn:s.turn,finished:s.finished};if(guarded)b.max_turns=MAXT;return ok(b)})},
+   report(id){return call(()=>{const s=sessions[id];if(!s)return err(404,'That interview was not found. Please start again.');
+     if(guarded&&s.report)return ok(s.report);
+     const tr=s.messages.slice(1).map(m=>(m.role==='assistant'?'Interviewer':'Candidate')+': '+m.content).join('\n');
+     let convo=[{role:'system',content:'REPORT PROMPT'},{role:'user',content:tr}];
+     if(!guarded){const raw=ask(convo,'report');s.report=JSON.parse(raw);return ok(s.report)}
+     for(let a=0;a<2;a++){const raw=ask(convo,'report');try{s.report=parseReport(raw);return ok(s.report)}catch(e){if(e.http)throw e;convo=convo.concat([{role:'assistant',content:raw},{role:'user',content:'Your previous reply was invalid: '+String(e.message).slice(0,300)+'. Reply again with JSON only, in exactly the shape described.'}])}}
+     return err(502,'The report could not be generated. Please try again.')})}}}
+function fmt(label,r){const b=typeof r.body==='string'?r.body:JSON.stringify(r.body);return label.padEnd(9)+' '+r.status+'  '+(b.length<300?b:b.slice(0,300)+'...')}
+function playInterview(be,answers,withReport){const log=[];let sid=null,finished=false,last=null;
+  const r=be.start('Binary trees','Medium');log.push(fmt('start',r));if(r.status!==200)return{log,sid:null,finished,last:r,rep:null};
+  sid=r.body.session_id;
+  for(let i=0;i<answers;i++){const a=be.answer(sid,'My answer number '+(i+1));log.push(fmt('answer '+(i+1),a));last=a;if(a.status!==200)return{log,sid,finished,last:a,rep:null};finished=a.body.finished;if(finished)break}
+  log.push('finished: '+finished);let rep=null;if(withReport){rep=be.report(sid);log.push(fmt('report',rep))}
+  return{log,sid,finished,last,rep,turns:last?last.body.turn:0}}
+const SCN=[['happy','happy'],['fences','fences'],['badfields','badfields'],['alwaysbad','alwaysbad'],['neverends','neverends'],['ratelimit','ratelimit'],['ratelimit_always','ratelimit_always']];
+let bsc='fences';
+$('#bs').innerHTML=SCN.map(s=>`<button data-s="${s[0]}" aria-pressed="${s[0]===bsc}">${s[1]}</button>`).join('');
+function verdict(res,sc){
+  if(!res.sid)return res.last.status===503?'<b class="ok">✓ A friendly 503 message.</b>':'<b class="bad">✗ The interview could not start: a '+res.last.status+' error with no useful message.</b>';
+  if(sc==='neverends')return res.finished?`<b class="ok">✓ Ended at turn ${res.turns}, by the server.</b>`:'<b class="bad">✗ Still asking after 10 answers. It never ends.</b>';
+  if(!res.rep)return res.last&&res.last.status!==200?'<b class="bad">✗ An answer failed with '+res.last.status+'.</b>':'';
+  const r=res.rep;if(r.status===200){const p=validReport(r.body);return p.length?'<b class="bad">✗ A broken report reached the user, with status 200 and no warning.</b>':'<b class="ok">✓ A valid report.</b>'}
+  if(r.status===502)return '<b class="ok">✓ A clear 502 message, not a broken report.</b>';
+  if(r.status===500)return '<b class="bad">✗ A 500 error. The model gave a report and the code could not use it, or the model was busy.</b>';
+  return `<b class="bad">✗ Status ${r.status}.</b>`}
+function runBF(){const nv=bsc==='neverends',ans=nv?10:3;[[false,'1'],[true,'2']].forEach(([g,k])=>{const be=makeBackend(g,bsc);const res=playInterview(be,ans,!nv);$('#bl'+k).textContent=res.log.join('\n');$('#bv'+k).innerHTML=verdict(res,bsc)});
+  $('#bsn').textContent='Scenario: '+bsc+(nv?' (ten answers, no report)':'')}
+group('#bs button',b=>{bsc=b.dataset.s;$('#bl1').textContent=$('#bl2').textContent='Press Run.';$('#bv1').innerHTML=$('#bv2').innerHTML='';$('#bsn').textContent=''});
+$('#bx').addEventListener('click',runBF);
+function badReq(topic,diff){const a=makeBackend(false,'happy').start(topic,diff),b=makeBackend(true,'happy').start(topic,diff);
+  $('#bqr').innerHTML=`Unguarded: <b class="${a.status===200?'bad':'ok'}">${a.status}</b> (accepted). Guarded: <b class="${b.status===422?'ok':'bad'}">${b.status}</b> (refused before the model is called).`}
+$('#bq1').addEventListener('click',()=>badReq('x'.repeat(5000),'Medium'));$('#bq2').addEventListener('click',()=>badReq('Binary trees','Extreme'));
+
+/* failure 3 timeline */
+function drawT(){const k=+$('#tm').value,lim=+$('#tl').value,enf=$('#te').checked;const never=k===11;
+  $('#tmo').textContent=never?'never':k;$('#tlo').textContent=lim;
+  const endAt=enf?Math.min(never?99:k,lim):(never?99:k);let h='';
+  for(let i=1;i<=10;i++){const c=i<endAt?'in':i===endAt?'end':'cut';h+=`<div class="${c}">${i}</div>`}$('#tt').innerHTML=h;
+  let t;if(endAt>10)t='<b class="bad">✗ The interview never ends.</b> The model never says it is over, and nothing in the server stops it.';
+  else if(enf&&!never&&k<=lim)t=`<b class="ok">✓ Ends at answer ${endAt}, because the model ended it first.</b> The limit of ${lim} was never needed.`;
+  else if(enf)t=`<b class="ok">✓ Ends at answer ${endAt}, by the server limit.</b> The server marks it finished whatever the model said, and adds a line that time is up.`;
+  else t=`<b>Ends at answer ${endAt}, because the model said so.</b> With no server limit, it depends entirely on the model.`;
+  $('#tr').innerHTML=t}
+['#tm','#tl','#te'].forEach(s=>$(s).addEventListener('input',drawT));drawT();
+
+/* full check */
+function runChecks(g){const R=[];
+  let be=makeBackend(g,'happy');let p=playInterview(be,3,true);R.push(['Happy path works end to end',p.rep&&p.rep.status===200&&validReport(p.rep.body).length===0]);
+  be=makeBackend(g,'fences');p=playInterview(be,3,true);R.push(['Fences: report arrives as valid JSON',p.rep&&p.rep.status===200&&'score' in p.rep.body]);
+  be=makeBackend(g,'badfields');p=playInterview(be,3,true);R.push(['Bad fields: only a valid report is returned',p.rep&&p.rep.status===200&&Number.isInteger(p.rep.body.score)&&'verdict' in p.rep.body]);
+  be=makeBackend(g,'alwaysbad');p=playInterview(be,3,true);R.push(['Always bad: a clear error, not a broken report',p.rep&&p.rep.status===502]);
+  be=makeBackend(g,'neverends');p=playInterview(be,10,false);R.push(['Never ends: the server ends it by turn 6',p.finished===true]);
+  be=makeBackend(g,'ratelimit');p=playInterview(be,3,false);R.push(['Rate limited: a retry gets through',p.sid!==null&&p.last&&p.last.status===200]);
+  be=makeBackend(g,'ratelimit_always');const r7=be.start('Binary trees','Medium');R.push(['Always busy: a friendly 503',r7.status===503]);
+  be=makeBackend(g,'happy');const a=be.start('x'.repeat(5000),'Medium'),b2=makeBackend(g,'happy').start('Binary trees','Extreme');R.push(['Bad input is refused with 422',a.status===422&&b2.status===422]);
+  return R}
+$('#fcb').addEventListener('click',()=>{const A=runChecks(false),B=runChecks(true);
+  $('#fct').innerHTML='<tr><th>Check</th><th>Stage 3</th><th>Stage 5</th></tr>'+A.map((r,i)=>`<tr><td>${r[0]}</td><td><span class="pf ${r[1]?'p':'f'}">${r[1]?'✓ PASS':'✗ FAIL'}</span></td><td><span class="pf ${B[i][1]?'p':'f'}">${B[i][1]?'✓ PASS':'✗ FAIL'}</span></td></tr>`).join('');
+  const pa=A.filter(x=>x[1]).length,pb=B.filter(x=>x[1]).length;
+  $('#fcs').innerHTML=`<b>Stage 3: ${pa} pass, ${8-pa} fail. Stage 5: ${pb} pass, ${8-pb} fail.</b><p style="margin:6px 0 0">This is the port in the page. The Python check in the Colab lab is the real one.</p>`});
+
+/* S6 scanner */
+const KEY_SHAPES=[['Groq key',/gsk_[A-Za-z0-9]{20,}/],['OpenAI-style key',/sk-[A-Za-z0-9_\-]{20,}/],['Google key',/AIza[0-9A-Za-z_\-]{30,}/],['a bearer token',/bearer\s+[A-Za-z0-9_\-.]{20,}/i]];
+const PLANT='gsk_'+'Ab3dE6gH'.repeat(4);
+const CLEANF='// frontend/app.js\nconst USE_MOCK = false;\n\nasync function start(topic, difficulty) {\n  const r = await fetch("/api/start", {\n    method: "POST",\n    headers: { "Content-Type": "application/json" },\n    body: JSON.stringify({ topic, difficulty }),\n  });\n  return r.json();\n}';
+function scanK(){const hits=[];$('#ki').value.split('\n').forEach((l,i)=>KEY_SHAPES.forEach(([n,r])=>{if(r.test(l))hits.push([i+1,n])}));
+  $('#ko').innerHTML=hits.length?`<b class="bad">✗ ${hits.length} hit(s)</b>${hits.map(h=>`<p style="margin:6px 0 0">line ${h[0]}: ${h[1]}</p>`).join('')}<p style="margin:6px 0 0">Do not deploy. If a real key was ever committed, treat it as leaked and create a new one.</p>`:'<b class="ok">✓ No key-shaped text found.</b><p style="margin:6px 0 0">The scanner has to be able to catch something, or "found nothing" proves nothing. Press Plant a key to see it work.</p>'}
+$('#ks1').addEventListener('click',()=>{$('#ki').value=CLEANF.replace('const USE_MOCK = false;','const USE_MOCK = false;\nconst LLM_API_KEY = "'+PLANT+'";');scanK()});
+$('#ks2').addEventListener('click',()=>{$('#ki').value=CLEANF;scanK()});
+$('#ki').addEventListener('input',scanK);$('#ki').value=CLEANF;scanK();
+function ignored(txt){return txt.split('\n').map(l=>l.trim()).some(l=>['.env','/.env','.env*','*.env','backend/.env','/backend/.env','backend/*','backend/.env*'].includes(l))}
+function drawG(){const ig=ignored($('#gi').value);
+  $('#go').innerHTML=ig?'<b class="ok">✓ <code>git check-ignore -v backend/.env</code> prints the path.</b><p style="margin:6px 0 0">Git will not commit your secrets file.</p>':'<b class="bad">✗ <code>git check-ignore backend/.env</code> prints nothing.</b><p style="margin:6px 0 0">The file is not ignored, so <code>git add -A</code> would commit your key. Add <code>.env</code> to <code>.gitignore</code> first.</p>'}
+$('#gi').addEventListener('input',drawG);$('#gfix').addEventListener('click',()=>{if(!ignored($('#gi').value))$('#gi').value='.env\n'+$('#gi').value;drawG()});drawG();
+
+/* S7 restart */
+const SV={sessions:{},seq:0};let brw=null;const rlog=[];
+function drawR(msg,good){$('#rb').textContent=brw?'session id: '+brw:'nothing yet';
+  $('#rs').textContent=Object.keys(SV.sessions).length?'{ '+Object.entries(SV.sessions).map(([k,v])=>k+': '+v+' answer(s)').join(', ')+' }':'{}';
+  $('#rl').textContent=rlog.slice(-6).join('\n');if(msg)$('#rv2').innerHTML=`<b class="${good?'ok':'bad'}">${msg}</b>`}
+$('#r1').addEventListener('click',()=>{brw='s'+(++SV.seq)+'a9c2';SV.sessions[brw]=0;rlog.push('POST /api/start   200  session '+brw);drawR('Interview started. The server remembers it in a dictionary; the browser holds only the id.',true)});
+$('#r2').addEventListener('click',()=>{if(!brw){drawR('Start an interview first.',false);return}
+  if(brw in SV.sessions){SV.sessions[brw]++;rlog.push('POST /api/answer  200  next question');drawR('The server found the session and replied.',true)}
+  else{rlog.push('POST /api/answer  404  That interview was not found. Please start again.');drawR('The interview is lost. The 404 is your own backend saying it has no such session, which is better than a crash.',false)}});
+$('#r3').addEventListener('click',()=>{SV.sessions={};rlog.push('-- the server restarts: memory is gone --');drawR('Server restarted. The dictionary is empty, but the browser still holds the old id.',false)});
+drawR();
+
+/* S8 briefs */
+const BRIEFS=[
+ ['Interview Coach','Practises an interview and gets a report','Start, react to each answer, write a report','Fix bad JSON, cap the turns'],
+ ['Study Buddy','Picks a topic and takes a short quiz','Write questions, grade each answer, summarise','Validate the question format, cap the questions'],
+ ['Negotiation Coach','Practises asking for a raise with an AI manager','Play the manager, react to each message, score the result','Cap the turns, retry when busy'],
+ ['Resume Reviewer','Pastes a resume and a role, gets three fixes','Check the input, review, format as JSON','Validate the report, limit the input length']];
+$('#br').innerHTML=BRIEFS.map((b,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${b[0]}</button>`).join('');
+function showB(i){const b=BRIEFS[i];$('#brd').innerHTML=`<div class="kv"><b>The user</b><span>${b[1]}</span></div><div class="kv"><b>The AI stages</b><span>${b[2]}</span></div><div class="kv" style="border:0"><b>Guards it must show</b><span>${b[3]}</span></div>`}
+group('#br button',b=>showB(+b.dataset.i));showB(0);
+
+/* guard tester */
+const GS=[['Fenced JSON','Here is your report:\n'+FENCE+'json\n'+pj(GOODR)+'\n'+FENCE],['Wrong shape',pj(BADR)],['No JSON at all','Sorry, I cannot do that.'],['Plain valid JSON',pj(GOODR)]];
+let gsel=0;
+$('#gt').innerHTML=GS.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===0}">${g[0]}</button>`).join('');
+function drawGS(){const raw=GS[gsel][1];$('#gin').textContent=raw;let h;
+  try{const o=parseReport(raw);h=`<b class="ok">✓ Accepted.</b> <code>parse_report</code> returned a report with score ${o.score}.`}
+  catch(e){h=e.shape?`<b class="bad">✗ Refused: wrong shape.</b> <code>parse_report</code> raised a validation error: ${esc(e.message)}.`:`<b class="bad">✗ Refused: no readable JSON.</b> <code>extract_json</code> raised: ${esc(e.message)}.`}
+  $('#gout').innerHTML=h}
+group('#gt button',b=>{gsel=+b.dataset.i;drawGS()});drawGS();
+$('#gall').addEventListener('click',()=>{const T=[['test_fenced_json_is_read',()=>parseReport(GS[0][1]).score===72],
+  ['test_wrong_shape_is_refused',()=>{try{parseReport(GS[1][1])}catch(e){return !!e.shape}return false}],
+  ['test_no_json_at_all_is_refused',()=>{try{extractJson(GS[2][1])}catch(e){return !e.shape}return false}]];
+  const el=$('#gtests');el.style.display='block';el.textContent=T.map(([n,f])=>(f()?'passed: ':'FAILED: ')+n).join('\n')});
+
+/* rubric */
+const RB=[
+ ['Works end to end',25,['The live link completes the whole flow, and errors show clear messages','The flow works locally and live, with minor rough edges','Works only locally, or only the happy path','Does not complete the flow']],
+ ['Spec and plan',15,['Rules are testable, a "what can go wrong" list, and mockups match the build','A spec with rules and mockups','A spec that is only a description','No spec']],
+ ['AI behaviour and guards',20,['At least two guards, each with a test that shows it working','Two guards in the code, one tested','One guard, untested','No guards']],
+ ['Security',15,['The security checks from Section 6 pass, and text is shown as text','Key is safe, text handling not checked','Key is safe by luck','A key in the repository or the browser']],
+ ['Process',15,['A checkpoint after each stage, and a message that says what changed','Several checkpoints','One or two large commits','A single commit']],
+ ['Demo and reflection',10,['A two-minute demo, plus a note on what broke and how you fixed it','A demo','A description only','Nothing']]];
+const LV=['Strong','Meets','Partial','Missing'],CR=[1,.75,.4,0];const rsel=RB.map(()=>1);
+$('#rub').innerHTML=RB.map((r,i)=>`<div class="rub"><div><b>${r[0]}</b> <span class="note">weight ${r[1]}</span></div><div class="lv" role="group" aria-label="${r[0]}">${LV.map((l,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="${j===1}">${l}</button>`).join('')}</div><p id="rt${i}"></p></div>`).join('');
+function drawRub(){let tot=0,h='<tr><th>Criterion</th><th>Level</th><th>Weight</th><th>Earned</th></tr>';
+  RB.forEach((r,i)=>{const e=r[1]*CR[rsel[i]];tot+=e;$('#rt'+i).textContent=r[2][rsel[i]];h+=`<tr><td>${r[0]}</td><td>${LV[rsel[i]]}</td><td>${r[1]}</td><td>${e.toFixed(1)}</td></tr>`});
+  h+=`<tr><td><b>Total</b></td><td></td><td>${RB.reduce((a,r)=>a+r[1],0)}</td><td><b>${tot.toFixed(1)}</b></td></tr>`;$('#rtb').innerHTML=h;$('#rsc').textContent=tot.toFixed(1);$('#rsm').style.width=tot+'%'}
+$('#rub').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;rsel[i]=+b.dataset.j;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawRub()});drawRub();
+})();
+</script>
+</body>
+</html>
